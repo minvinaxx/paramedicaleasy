@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>منصة الشبه طبي الشاملة | إعداد: بضليس عائشة</title>
+<style>
+  :root {
+    --bg: #f6f3ff;
+    --surface: #ffffff;
+    --surface-soft: #f0ebff;
+    --text: #1f1635;
+    --text-muted: #625680;
+    --border: #e2d8f8;
+    --purple: #6d28d9;
+    --purple-dark: #4c1d95;
+    --purple-light: #a78bfa;
+    --accent: #6d28d9;
+    --ok: #059669;
+    --ok-bg: #ecfdf5;
+    --bad: #dc2626;
+    --bad-bg: #fef2f2;
+    --shadow: 0 8px 24px rgba(76, 29, 149, 0.08);
+    --radius: 18px;
+  }
+  body.dark {
+    --bg: #120c21;
+    --surface: #1d1533;
+    --surface-soft: #271c45;
+    --text: #f3efff;
+    --text-muted: #b7aad8;
+    --border: #36285c;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.65; transition: background .25s, color .25s; }
+  button, input, textarea, select { font-family: inherit; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #4c1d95, #6d28d9 60%, #7c3aed);
+    color: #fff;
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 20px rgba(76, 29, 149, .22);
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand-badge {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 20px;
+  }
+  .brand h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
+  .brand small { display: block; font-size: .75rem; opacity: .88; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill-btn {
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.26);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .pill-btn:hover { background: rgba(255,255,255,.28); }
+  .pill-btn.active { background: #fff; color: var(--purple-dark); }
+
+  /* Layout */
+  .container { max-width: 1120px; margin: 26px auto 60px; padding: 0 18px; }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .hero h2 { font-size: 1.4rem; color: var(--purple); margin-bottom: 6px; }
+  body.dark .hero h2 { color: #c4b5fd; }
+  .hero p { color: var(--text-muted); font-size: .94rem; max-width: 650px; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat-chip {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    min-width: 118px;
+    text-align: center;
+  }
+  .stat-chip strong { display: block; font-size: 1.2rem; color: var(--purple); }
+  body.dark .stat-chip strong { color: #c4b5fd; }
+  .stat-chip span { font-size: .76rem; color: var(--text-muted); }
+
+  /* Grid of subjects (clean & uncluttered) */
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--card-accent, var(--purple));
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform .18s, box-shadow .18s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .subject-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(76, 29, 149, .14); }
+  .subject-head { display: flex; justify-content: space-between; align-items: center; }
+  .subject-icon {
+    width: 44px; height: 44px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 22px;
+    color: #fff; background: var(--card-accent, var(--purple));
+  }
+  .lang-tag {
+    font-size: .72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-soft); color: var(--card-accent, var(--purple)); border: 1px solid var(--border);
+  }
+  .subject-card h3 { font-size: 1.08rem; }
+  .subject-card p { font-size: .86rem; color: var(--text-muted); flex: 1; }
+  .subject-meta { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--text-muted); padding-top: 10px; border-top: 1px dashed var(--border); }
+
+  /* Inside Subject */
+  .hidden { display: none !important; }
+  .subject-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--accent);
+    border-radius: 20px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .back-btn {
+    background: var(--surface-soft); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 12px; font-weight: 700; cursor: pointer;
+  }
+  .back-btn:hover { background: var(--border); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab-btn {
+    background: var(--surface); color: var(--text-muted); border: 1px solid var(--border);
+    padding: 10px 16px; border-radius: 14px; font-weight: 700; font-size: .88rem; cursor: pointer; transition: .15s;
+  }
+  .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface-soft); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    background: var(--accent); color: #fff; border: none;
+    padding: 9px 16px; border-radius: 12px; font-weight: 700; font-size: .88rem; cursor: pointer; transition: .15s;
+  }
+  .btn:hover { opacity: .92; }
+  .btn.secondary { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+  .btn.small { padding: 5px 10px; font-size: .78rem; border-radius: 9px; }
+
+  /* Questions */
+  .q-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .q-title { font-weight: 800; font-size: 1rem; margin-bottom: 6px; }
+  .tr-box {
+    background: var(--surface-soft);
+    border-right: 3px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: .88rem;
+    color: var(--text-muted);
+    margin: 8px 0 12px;
+  }
+  .opt-label {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; margin: 7px 0;
+    border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: .15s;
+  }
+  .opt-label:hover { background: var(--surface-soft); }
+  .opt-label.correct { background: var(--ok-bg); border-color: var(--ok); color: #065f46; font-weight: 700; }
+  .opt-label.wrong { background: var(--bad-bg); border-color: var(--bad); color: #991b1b; }
+  body.dark .opt-label.correct { background: #064e3b; color: #d1fae5; }
+  body.dark .opt-label.wrong { background: #7f1d1d; color: #fee2e2; }
+  .opt-tr { display: block; font-size: .82rem; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+  .explain-box {
+    margin-top: 10px; padding: 10px 14px; border-radius: 12px;
+    background: var(--surface-soft); border: 1px dashed var(--accent); font-size: .88rem;
+  }
+
+  /* Score Box */
+  .score-banner {
+    background: linear-gradient(135deg, var(--purple-dark), var(--accent));
+    color: #fff; border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 18px;
+  }
+  .score-banner .big-score { font-size: 2.3rem; font-weight: 900; }
+
+  /* Case / Essay Lock */
+  textarea {
+    width: 100%; min-height: 110px; padding: 12px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: .92rem; margin: 10px 0; resize: vertical;
+  }
+  .solution-box {
+    background: var(--ok-bg); border: 1px solid var(--ok); color: #064e3b;
+    padding: 16px; border-radius: 14px; margin-top: 14px;
+  }
+  body.dark .solution-box { background: #052e23; color: #d1fae5; }
+
+  /* Flashcards (3D Flip) */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .flashcard { perspective: 1000px; height: 185px; cursor: pointer; }
+  .flashcard-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform .55s; transform-style: preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 16px; padding: 18px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .fc-front { background: var(--surface); border-top: 4px solid var(--accent); font-weight: 800; font-size: 1rem; }
+  .fc-front small { margin-top: 8px; font-size: .82rem; color: var(--text-muted); font-weight: 600; }
+  .fc-back { background: var(--accent); color: #fff; transform: rotateY(180deg); font-size: .9rem; }
+  .fc-back small { margin-top: 8px; opacity: .9; font-size: .8rem; }
+
+  /* Summary & Glossary */
+  .search-input {
+    width: 100%; padding: 10px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 14px;
+  }
+  .gloss-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .gloss-table th, .gloss-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+  .gloss-table th { background: var(--surface-soft); color: var(--accent); }
+
+  /* Music & Modal */
+  .music-bar { display: inline-flex; align-items: center; gap: 6px; }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(18, 12, 33, .6);
+    display: grid; place-items: center; z-index: 60; padding: 16px;
+  }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 24px; max-width: 420px; width: 100%; box-shadow: var(--shadow);
+  }
+  .modal input {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); margin: 8px 0 14px;
+  }
+  footer { text-align: center; color: var(--text-muted); font-size: .84rem; margin-top: 40px; }
+
+  /* Cute Certificate */
+  .cert-overlay {
+    position: fixed; inset: 0; background: rgba(18, 12, 33, .72);
+    display: grid; place-items: center; z-index: 80; padding: 18px;
+  }
+  .cert-card {
+    background: linear-gradient(145deg, #fffdf9, #f5f0ff);
+    color: #231542;
+    border: 8px double #7c3aed;
+    border-radius: 26px;
+    padding: 36px 32px;
+    max-width: 680px; width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    position: relative;
+  }
+  .cert-badge { font-size: 46px; margin-bottom: 6px; }
+  .cert-title { font-size: 1.75rem; font-weight: 900; color: #5b21b6; margin-bottom: 6px; }
+  .cert-sub { font-size: .95rem; color: #6d5c94; margin-bottom: 18px; }
+  .cert-name {
+    font-size: 1.8rem; font-weight: 900; color: #1f1635;
+    border-bottom: 2px dashed #a78bfa; display: inline-block; padding: 4px 24px; margin: 10px 0 14px;
+  }
+  .cert-score {
+    display: inline-block; background: linear-gradient(135deg, #6d28d9, #db2777);
+    color: #fff; font-weight: 900; font-size: 1.35rem; padding: 8px 22px; border-radius: 999px; margin: 10px 0;
+  }
+  .cert-meta { display: flex; justify-content: space-between; margin-top: 26px; padding-top: 14px; border-top: 1px solid #ddd6fe; font-size: .85rem; color: #5b4d7d; }
+  .gen-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    background: var(--surface-soft); border: 1px solid var(--border);
+    padding: 10px 14px; border-radius: 14px; margin-bottom: 14px;
+  }
+  .gen-bar select {
+    padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-weight: 700;
+  }
+  .summary-section {
+    background: var(--surface-soft); border-right: 4px solid var(--accent);
+    padding: 14px 16px; border-radius: 12px; margin-bottom: 12px;
+  }
+  .summary-section h4 { color: var(--accent); margin-bottom: 6px; font-size: 1rem; }
+  @media print {
+    body * { visibility: hidden; }
+    .cert-card, .cert-card * { visibility: visible; }
+    .cert-overlay { position: absolute; inset: 0; background: #fff; }
+    .cert-actions { display: none !important; }
+  }
+
+
+  /* Whimsy & Playful Toast / XP */
+  .whimsy-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #f472b6, #a78bfa);
+    color: #fff; font-weight: 800; font-size: .8rem;
+    padding: 5px 12px; border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(167, 139, 250, .35);
+    animation: gentleFloat 3.5s ease-in-out infinite;
+  }
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  .cheer-banner {
+    background: linear-gradient(135deg, #fdf2f8, #f5f3ff);
+    border: 1px dashed #c084fc; color: #581c87;
+    padding: 10px 14px; border-radius: 14px; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: .9rem; font-weight: 700;
+  }
+  body.dark .cheer-banner { background: #26183b; color: #e9d5ff; border-color: #7c3aed; }
+
+  /* Single-Card Flashcard System (Like Droit Site) */
+  .fc-stage { max-width: 560px; margin: 14px auto; text-align: center; }
+  .fc-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; font-weight: 800; font-size: .9rem; color: var(--accent);
+  }
+  .fc-big { perspective: 1200px; height: 240px; cursor: pointer; margin-bottom: 16px; }
+  .fc-big-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform .55s cubic-bezier(.22,.68,0,1.2); transform-style: preserve-3d;
+  }
+  .fc-big.flipped .fc-big-inner { transform: rotateY(180deg); }
+  .fc-big-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 24px; padding: 26px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    box-shadow: 0 14px 34px rgba(76, 29, 149, .18);
+  }
+  .fc-big-front {
+    background: linear-gradient(135deg, #4c1d95, #6d28d9 60%, #7c3aed);
+    color: #fff;
+  }
+  .fc-big-front .fc-pill {
+    background: rgba(255,255,255,.18); padding: 4px 12px; border-radius: 999px;
+    font-size: .78rem; margin-bottom: 12px;
+  }
+  .fc-big-front h3 { font-size: 1.45rem; font-weight: 900; line-height: 1.4; }
+  .fc-big-front small { margin-top: 8px; opacity: .88; font-size: .88rem; }
+  .fc-big-back {
+    background: var(--surface); color: var(--text);
+    border: 3px solid var(--accent); transform: rotateY(180deg);
+    font-size: 1.08rem; font-weight: 700;
+  }
+  .fc-big-back small { margin-top: 10px; color: var(--text-muted); font-weight: 600; font-size: .9rem; }
+  .fc-nav { display: flex; gap: 12px; justify-content: center; align-items: center; }
+
+  /* Rich Summary Grid */
+  .sum-block {
+    background: var(--surface-soft); border-right: 4px solid var(--accent);
+    padding: 14px 16px; border-radius: 14px; margin-bottom: 12px;
+  }
+  .sum-block h4 { color: var(--accent); margin-bottom: 6px; font-size: 1rem; }
+
+  /* Confetti Canvas */
+  #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 95; }
+
+  /* Printable Exam Paper Modal */
+  .exam-overlay {
+    position: fixed; inset: 0; background: rgba(18, 12, 33, .75);
+    display: grid; place-items: center; z-index: 85; padding: 18px; overflow-y: auto;
+  }
+  .exam-paper {
+    background: #fff; color: #111; max-width: 780px; width: 100%;
+    border-radius: 14px; padding: 32px 36px; box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    max-height: 92vh; overflow-y: auto;
+  }
+  .exam-header { border-bottom: 2px solid #222; padding-bottom: 12px; margin-bottom: 18px; }
+  .exam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .9rem; margin-top: 10px; }
+  .exam-q { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed #ccc; }
+  @media print {
+    body * { visibility: hidden; }
+    .exam-paper, .exam-paper *, .cert-card, .cert-card * { visibility: visible; }
+    .exam-overlay, .cert-overlay { position: absolute; inset: 0; background: #fff; }
+    .no-print { display: none !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-badge">💜</div>
+      <div>
+        <h1 id="ui-site-title">منصة الشبه طبي الشاملة</h1>
+        <small id="ui-site-sub">إعداد: بضليس عائشة</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="pill-btn" id="btn-ui-lang" onclick="toggleUiLang()">FR / عربي</button>
+      <button class="pill-btn" id="btn-tr-global" onclick="toggleGlobalTranslation()">ترجمة الأسئلة: مفعّلة</button>
+      <button class="pill-btn" id="btn-dark" onclick="toggleDark()">🌙 ليلي</button>
+      <div class="music-bar">
+        <button class="pill-btn" id="btn-music" onclick="toggleMusic()">🎧 موسيقى هادئة: إيقاف</button>
+      </div>
+      <span class="whimsy-pill" id="xp-badge">✨ 0 XP</span>
+      <button class="pill-btn" id="btn-account" onclick="openAccountModal()">👤 حسابي</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HOME VIEW -->
+  <section id="view-home">
+    <div class="hero">
+      <div>
+        <h2 id="ui-hero-title">اختيار المادة وبداية المراجعة بذكاء ✨</h2>
+        <p id="ui-hero-desc">تصحيح تلقائي وفق سلم التنقيط (/20)، ترجمة طبية واضحة للأسئلة والخيارات، مسائل مقفولة حتى تحاول، وموسيقى تركيز هادئة.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-chip"><strong id="st-subjects">7</strong><span id="ui-st-sub">مواد</span></div>
+        <div class="stat-chip"><strong id="st-best">--/20</strong><span id="ui-st-best">أعلى علامة</span></div>
+        <div class="stat-chip"><strong id="st-cases">0</strong><span id="ui-st-cases">مسائل محلولة</span></div>
+      </div>
+    </div>
+    <div class="subjects-grid" id="subjects-grid"></div>
+  </section>
+
+  <!-- SUBJECT VIEW -->
+  <section id="view-subject" class="hidden">
+    <div class="subject-banner" id="subject-banner">
+      <div>
+        <h2 id="sub-title"></h2>
+        <p id="sub-desc" style="color:var(--text-muted);font-size:.9rem;"></p>
+      </div>
+      <button class="back-btn" onclick="goHome()" id="ui-back">↩ العودة للمواد</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="qcm" onclick="switchTab('qcm')" id="tab-qcm">📝 اختبار QCM (/20)</button>
+      <button class="tab-btn" data-tab="cases" onclick="switchTab('cases')" id="tab-cases">⚖️ مسائل وحالات تطبيقية</button>
+      <button class="tab-btn" data-tab="essays" onclick="switchTab('essays')" id="tab-essays">💡 أسئلة مقالية ومقارنات</button>
+      <button class="tab-btn" data-tab="cards" onclick="switchTab('cards')" id="tab-cards">🃏 بطاقات المراجعة</button>
+      <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')" id="tab-summary">📚 الملخص والمعجم</button>
+    </div>
+
+    <div id="tab-content-qcm"></div>
+    <div id="tab-content-cases" class="hidden"></div>
+    <div id="tab-content-essays" class="hidden"></div>
+    <div id="tab-content-cards" class="hidden"></div>
+    <div id="tab-content-summary" class="hidden"></div>
+  </section>
+
+  <footer id="ui-footer">
+    منصة المراجعة التفاعلية لطلبة الشبه طبي (AMSP / LSP) • إعداد: بضليس عائشة
+  </footer>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div class="modal-backdrop hidden" id="account-modal">
+  <div class="modal">
+    <h3 style="color:var(--purple);margin-bottom:6px;">👤 حساب الطالب (محلي)</h3>
+    <p style="font-size:.84rem;color:var(--text-muted);margin-bottom:10px;">يُحفظ اسمك وعلاماتك محلياً داخل متصفحك بدون الحاجة لسيرفر.</p>
+    <label style="font-size:.84rem;font-weight:700;">الاسم واللقب</label>
+    <input id="acc-name" placeholder="مثال: سارة بن علي" />
+    <label style="font-size:.84rem;font-weight:700;">التخصص / الفوج</label>
+    <input id="acc-group" placeholder="مثال: ISP 1ère année" />
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn secondary" onclick="closeAccountModal()">إلغاء</button>
+      <button class="btn" onclick="saveAccount()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= UI TRANSLATIONS (Site-wide AR / FR) =================
+let uiLang = 'ar';
+let showTranslation = true;
+let currentSubject = null;
+let currentTab = 'qcm';
+let timerInterval = null;
+let timerSeconds = 35 * 60;
+let timerRunning = false;
+let currentCaseIdx = 0;
+let currentEssayIdx = 0;
+let mistakes = JSON.parse(localStorage.getItem('pm_mistakes') || '{}');
+let stats = JSON.parse(localStorage.getItem('pm_stats') || '{"best":{},"casesSolved":0}');
+let account = JSON.parse(localStorage.getItem('pm_account') || '{"name":"","group":""}');
+
+const UI = {
+  ar: {
+    siteTitle: 'منصة الشبه طبي الشاملة',
+    siteSub: 'إعداد: بضليس عائشة',
+    heroTitle: 'اختيار المادة وبداية المراجعة بذكاء ✨',
+    heroDesc: 'تصحيح تلقائي وفق سلم التنقيط (/20)، ترجمة طبية واضحة للأسئلة والخيارات، مسائل مقفولة حتى تحاول، وموسيقى تركيز هادئة.',
+    stSub: 'مواد', stBest: 'أعلى علامة', stCases: 'مسائل محلولة',
+    back: '↩ العودة للمواد',
+    tQcm: '📝 اختبار QCM (/20)', tCases: '⚖️ مسائل وحالات تطبيقية',
+    tEssays: '💡 أسئلة مقالية ومقارنات', tCards: '🃏 بطاقات المراجعة', tSummary: '📚 الملخص والمعجم',
+    trOn: 'ترجمة الأسئلة: مفعّلة', trOff: 'وضعية الامتحان (بدون ترجمة)',
+    footer: 'منصة المراجعة التفاعلية لطلبة الشبه طبي (AMSP / LSP) • إعداد: بضليس عائشة',
+    dark: '🌙 ليلي', light: '☀️ نهاري',
+    account: account.name ? `👤 ${account.name}` : '👤 حسابي'
+  },
+  fr: {
+    siteTitle: 'Plateforme Paramédicale Globale',
+    siteSub: 'Préparé par l’étudiante : Badlis Aicha',
+    heroTitle: 'Choisissez un module et révisez efficacement ✨',
+    heroDesc: 'Correction automatique sur /20, traduction médicale claire (FR/AR), cas pratiques verrouillés jusqu’à votre tentative et musique calme.',
+    stSub: 'Modules', stBest: 'Meilleure note', stCases: 'Cas résolus',
+    back: '↩ Retour aux modules',
+    tQcm: '📝 QCM (/20)', tCases: '⚖️ Cas pratiques',
+    tEssays: '💡 Questions & Comparaisons', tCards: '🃏 Flashcards', tSummary: '📚 Résumé & Glossaire',
+    trOn: 'Traduction AR : Active', trOff: 'Mode Examen (Sans AR)',
+    footer: 'Plateforme interactive de révision paramédicale (AMSP / LSP) • Badlis Aicha',
+    dark: '🌙 Sombre', light: '☀️ Clair',
+    account: account.name ? `👤 ${account.name}` : '👤 Mon compte'
+  }
+};
+
+// ================= SUBJECTS DATA (Full & Rich) =================
+const SUBJECTS = [
+  {
+    id: 'law',
+    icon: '⚖️',
+    accent: '#6d28d9',
+    lang: 'ar',
+    langBadge: 'عربي',
+    title: 'القانون والتشريع (Législation)',
+    desc: 'مدخل القانون، المسؤولية الطبية، قانون الصحة، قانون العمل 90-11، والوظيفة العمومية.',
+    qcm: [
+      { q: 'القاعدة القانونية التي لا يجوز للأفراد الاتفاق على مخالفتها تُسمى:', opts: ['قاعدة مكملة', 'قاعدة آمرة', 'قاعدة عرفية', 'قاعدة تفسيرية'], a: 1, exp: 'القواعد الآمرة متعلقة بالنظام العام ولا يجوز الاتفاق على مخالفتها.' },
+      { q: 'ما هي الجهة القضائية المختصة بالنزاعات الفردية في قانون العمل (90-11)؟', opts: ['القضاء الإداري', 'القسم الاجتماعي بالمحكمة (القضاء العادي)', 'مجلس الدولة', 'لجنة التأديب'], a: 1, exp: 'قانون العمل ينظم القطاع الخاص ويختص به القضاء العادي (القسم الاجتماعي).' },
+      { q: 'المبدأ الذي يعني أن الخطأ الجزائي يتحمله الممرض بنفسه ولا تغطيه الإدارة هو:', opts: ['مبدأ المساواة', 'مبدأ شخصية العقوبة', 'مبدأ الاستمرارية', 'مبدأ الشفافية'], a: 1, exp: 'العقوبة الجزائية شخصية ولا تتحملها إدارة المؤسسة الصحية نيابة عن الموظف.' },
+      { q: 'من بين شروط الإضراب القانوني في النزاعات الجماعية:', opts: ['الجمع بين التحكيم والإضراب', 'الإشعار المسبق وموافقة أغلبية العمال وضمان الحد الأدنى للخدمة', 'التوقف المفاجئ دون إبلاغ', 'تهديد صاحب العمل'], a: 1, exp: 'لا يجوز الجمع بين التحكيم والإضراب، ويشترط الإشعار المسبق وضمان الحد الأدنى للخدمة.' },
+      { q: 'كم تبلغ مدة مرحلة التربص للموظف العمومي الجديد؟', opts: ['3 أشهر', '6 أشهر', 'سنة كاملة (قابلة للتمديد مرة واحدة)', 'سنتان إجبارياً'], a: 2, exp: 'مدة التربص سنة كاملة، وبعدها تقرر اللجنة إما الترسيم أو التمديد لسنة إضافية واحدة أو التسريح.' },
+      { q: 'وضعية توقيف مؤقت لعلاقة العمل بطلب من الموظف يتوقف فيها الراتب والأقدمية هي:', opts: ['الانتداب', 'الإحالة على الاستيداع', 'الخدمة الوطنية', 'النقل'], a: 1, exp: 'الاستيداع يوقف الراتب ولا تُحسب مدته في الأقدمية أو التقاعد.' },
+      { q: 'من أمثلة المصادر الرسمية "الاحتياطية" للقانون:', opts: ['الدستور', 'القوانين العضوية', 'مبادئ الشريعة الإسلامية والعرف', 'الأوامر الرئاسية'], a: 2, exp: 'المصادر الاحتياطية هي: الشريعة الإسلامية، العرف، ومبادئ القانون الطبيعي وقواعد العدالة.' },
+      { q: 'أهم فرق بين الموظف العام والمتعاقد هو أن:', opts: ['الموظف يعمل بعقد مؤقت', 'الموظف في مركز تنظيمي ودائم بينما المتعاقد بعقد مؤقت أو محدد', 'المتعاقد يُرسم دائماً', 'كلاهما يخضع لقانون العمل الخاص'], a: 1, exp: 'الموظف العام يخضع لمركز تنظيمي ولائحي دائم، بينما المتعاقد يربطه بالإدارة عقد.' }
+,
+      { q: 'يُقصد بمبدأ "شرعية الجرائم والعقوبات" في المسؤولية الجزائية:', opts: ['لا جريمة ولا عقوبة إلا بنص قانوني', 'للمدير حرية اختراع عقوبات', 'العقوبة تُطبق على الإدارة فقط', 'الجهل بالقانون يعفي من العقاب'], a: 0, exp: 'لا يمكن معاقبة شخص جزائياً إلا بناءً على نص قانوني صريح.' },
+      { q: 'القوانين التي تُصدرها الحكومة في حالات الضرورة أو عند غياب البرلمان تُسمى:', opts: ['دستوراً', 'أوامر رئاسية (Ordonnances)', 'عرفاً', 'تعليمات داخلية'], a: 1, exp: 'الأوامر يصدرها رئيس الجمهورية في حالات محددة دستوريا وتعرض على البرلمان.' },
+      { q: 'أي من المصادر التالية يُعد مصدراً رسمياً "أصلياً" للقانون في الجزائر؟', opts: ['العرف', 'مبادئ الشريعة الإسلامية', 'التشريع (الدستور والقوانين والتنظيمات)', 'آراء الفقهاء'], a: 2, exp: 'التشريع هو المصدر الرسمي الأصلي الأول، وتليه المصادر الاحتياطية.' },
+      { q: 'في الوظيفة العمومية، العقوبة التي تنتمي إلى الدرجة الرابعة (الأخطر) هي:', opts: ['الإنذار', 'التوبيخ', 'التسريح أو العزل', 'الخصم من الراتب ليوم واحد'], a: 2, exp: 'عقوبات الدرجة الرابعة تشمل التسريح والعزل والتنزيل في الرتبة.' },
+      { q: 'دعوى الإلغاء ضد قرار إداري غير مشروع تُرفع أمام:', opts: ['المحكمة العادية (القسم المدني)', 'القضاء الإداري (المحكمة الإدارية)', 'لجنة التأديب فقط', 'الشرطة القضائية'], a: 1, exp: 'القضاء الإداري هو المختص بمراقبة مشروعية القرارات الإدارية.' },
+      { q: 'التسوية الودية الداخلية ثم المصالحة أمام مفتشية العمل هي إجراءات تخص:', opts: ['النزاعات الفردية في قانون العمل 90-11', 'الامتحانات الجامعية', 'الخطأ الجزائي فقط', 'العطل السنوية'], a: 0, exp: 'قبل اللجوء للقسم الاجتماعي في القطاع الخاص لا بد من استنفاد محضر عدم المصالحة.' }
+    ],
+    cases: [
+      { title: 'المسألة 1: الخطأ المهني ومبدأ شخصية العقوبة', text: 'أثناء المناوبة الليلية، أخطأ ممرض في قراءة وصفة طبية غير واضحة دون طلب توضيح كتابي، فحقن المريض بجرعة خاطئة سببت له مضاعفات. ادعى الممرض أن الإدارة تتحمل العقوبة الجزائية وحدها.', sol: '1) تتحقق أركان الخطأ المهني: الخطأ (عدم طلب توضيح كتابي)، الضرر (المضاعفات)، والعلاقة السببية.\n2) ادعاء الممرض خاطئ قانوناً وفق "مبدأ شخصية العقوبة"؛ الخطأ الجزائي يتحمله بنفسه.' },
+      { title: 'المسألة 2: نزاع فردي في عيادة خاصة', text: 'عامل في عيادة خاصة (قانون 90-11) أُوقف عن عمله فجأة، فتوجه مباشرة لرفع دعوى إلغاء أمام القضاء الإداري.', sol: 'التصرف خاطئ من جهتين:\n1) الجهة المختصة هي القضاء العادي (القسم الاجتماعي) وليس الإداري.\n2) لا بد من استنفاد المراحل الودية أولاً: التسوية الداخلية ثم المصالحة الإجبارية أمام مفتشية العمل (محضر عدم المصالحة).' },
+      { title: 'المسألة 3: الموظف المتربص وطلب النقل', text: 'تُوظّف ممرضة في مؤسسة استشفائية عمومية، وفي شهرها السادس من التربص طلبت النقل لولاية أخرى، فرفضت الإدارة.', sol: 'رفض الإدارة قانوني؛ لأن الموظف في مرحلة التربص (سنة كاملة) يتقاضى راتبه كاملاً لكنه لا يحق له النقل أو الانتداب أو الاستيداع إلا بعد الترسيم.' }
+    ],
+    essays: [
+      { q: 'ما هو الفرق بين القاعدة الآمرة والقاعدة المكملة؟', sol: 'القاعدة الآمرة لا يجوز الاتفاق على مخالفتها (لتعلقها بالنظام العام)، بينما القاعدة المكملة يجوز للأفراد الاتفاق على مخالفتها.' },
+      { q: 'ما هو الفرق بين تعليق علاقة العمل وإنهاء علاقة العمل؟', sol: 'التعليق توقف مؤقت دون فسخ العقد (عطلة مرضية، خدمة وطنية، استيداع، إضراب قانوني). أما الإنهاء فنهاية دائمة (تقاعد، استقالة، عزل، وفاة، عجز كلي).' },
+      { q: 'ما هي نتائج انتهاء فترة التربص للموظف العام؟', sol: '1) الترسيم (التثبيت كموظف دائم). 2) تمديد التربص لسنة إضافية واحدة فقط. 3) التسريح لعدم الكفاءة.' }
+    ],
+    cards: [
+      { f: 'القواعد الآمرة', fs: '(Règles impératives)', b: 'لا يجوز الاتفاق على مخالفتها لتعلقها بالنظام العام.' },
+      { f: 'القواعد المكملة', fs: '(Règles supplétives)', b: 'يجوز للأفراد الاتفاق على مخالفتها في العقود.' },
+      { f: 'الاستيداع', fs: '(Mise en disponibilité)', b: 'توقيف مؤقت بطلب الموظف؛ يتوقف الراتب ولا تُحسب الأقدمية.' },
+      { f: 'الانتداب', fs: '(Détachement)', b: 'عمل مؤقت في مؤسسة أخرى مع الاحتفاظ بالأقدمية والترقية والتقاعد.' },
+      { f: 'محضر عدم المصالحة', fs: '(PV de non-conciliation)', b: 'الوثيقة التي تفتح للعامل باب اللجوء للقسم الاجتماعي بالمحكمة.' },
+      { f: 'مبدأ شخصية العقوبة', fs: '(Personnalité de la peine)', b: 'يتحمل الممرض العقوبة الجزائية بنفسه ولا تغطيه الإدارة.' },
+      { f: 'دعوى الإلغاء', fs: '(Recours en annulation)', b: 'تُرفع ضد القرار الإداري وليس شخص الإدارة، وحكمها يسري بأثر رجعي.' },
+      { f: 'فترة التربص', fs: '(Période de stage)', b: 'سنة كاملة للموظف الجديد؛ بعدها الترسيم أو التمديد مرة واحدة أو التسريح.' },
+      { f: 'المسؤولية المدنية', fs: '(Responsabilité civile)', b: 'جزاؤها التعويض المالي عن الضرر الذي أصاب المريض.' },
+      { f: 'المسؤولية التأديبية', fs: '(Responsabilité disciplinaire)', b: 'سببها مخالفة النظام الداخلي وجزاؤها: إنذار، توبيخ، خصم، أو عزل.' }
+,
+      { f: 'القانون العام', fs: '(Droit public)', b: 'ينظم العلاقات التي تكون الدولة طرفاً فيها بصفتها صاحبة سلطة.' },
+      { f: 'القانون الخاص', fs: '(Droit privé)', b: 'ينظم العلاقات بين الأفراد العاديين (مدني، تجاري، عمل 90-11).' },
+      { f: 'أركان الخطأ المهني', fs: '(Éléments de la faute)', b: 'الخطأ + الضرر + العلاقة السببية بينهما.' },
+      { f: 'درجات العقوبات التأديبية', fs: '(Sanctions disciplinaires)', b: '4 درجات: من الإنذار والتوبيخ (1) حتى العزل والتسريح (4).' }
+    ],
+    summary: [
+      { k: 'قانون العمل 90-11', v: 'ينظم العلاقات الفردية والجماعية في القطاع الخاص؛ يختص به القسم الاجتماعي (القضاء العادي).' },
+      { k: 'الوظيفة العمومية', v: 'تنظم عمل الموظفين في المرافق العامة لخدمة الصالح العام؛ علاقة تنظيمية ولائحية؛ يختص بها القضاء الإداري.' },
+      { k: 'المسؤولية المدنية vs التأديبية', v: 'تنبيه: المسؤولية المدنية جزاؤها التعويض المالي عن الضرر، بينما التأديبية (الإدارية) سببها مخالفة النظام الداخلي وجزاؤها إنذار/توبيخ/خصم/عزل.' }
+,
+      { k: 'القاعدة الآمرة vs المكملة', v: 'الآمرة متعلقة بالنظام العام ولا يجوز الاتفاق على مخالفتها؛ المكملة تنظم مصالح خاصة ويجوز الاتفاق على مخالفتها.' },
+      { k: 'مصادر القانون الرسمية', v: '1) أصلية: التشريع (الدستور، القانون، التنظيم). 2) احتياطية: الشريعة الإسلامية، العرف، مبادئ القانون الطبيعي وقواعد العدالة.' },
+      { k: 'مبدأ شخصية العقوبة', v: 'الخطأ الجزائي يتحمله الموظف شخصياً ولا تتحمله إدارة المستشفى نيابةً عنه.' },
+      { k: 'أركان الخطأ المهني', v: '1) الخطأ (تقصير/إهمال). 2) الضرر (مادي/معنوي). 3) العلاقة السببية بينهما.' },
+      { k: 'فترة التربص والترسيم', v: 'سنة كاملة؛ بعدها إما الترسيم، أو التمديد مرة واحدة لسنة إضافية، أو التسريح.' },
+      { k: 'وضعيات الموظف القانونية', v: 'القيام بالخدمة، الانتداب (مع احتفاظ بالأقدمية)، الاستيداع (بدون راتب ولا أقدمية)، الخدمة الوطنية.' }
+    ]
+  },
+  {
+    id: 'psy',
+    icon: '🧠',
+    accent: '#0284c7',
+    lang: 'ar',
+    langBadge: 'عربي',
+    title: 'علم النفس والأنثروبولوجيا (Psychologie)',
+    desc: 'فروع الأنثروبولوجيا، علم نفس النمو ومراحله، ونظرية فرويد للتطور النفسي الجنسي.',
+    qcm: [
+      { q: 'المعنى الحرفي لكلمة أنثروبولوجيا (Anthropos + Logos) هو:', opts: ['علم النفس', 'علم الإنسان', 'علم الاجتماع', 'علم الآثار'], a: 1, exp: 'Anthropos تعني إنسان وLogos تعني علم، أي علم الإنسان.' },
+      { q: 'الدراسة الوصفية الدقيقة للشعوب وثقافاتها وعاداتها تُسمى:', opts: ['الإثنوغرافيا (Ethnographie)', 'الإثنولوجيا', 'علم الآثار', 'الأنثروبولوجيا الفيزيائية'], a: 0, exp: 'الإثنوغرافيا هي الدراسة الوصفية، بينما الإثنولوجيا تحليلية ومقارنة.' },
+      { q: 'من المبادئ العامة للنمو أنه يسير:', opts: ['من الخاص إلى العام', 'من العام إلى الخاص ومن أعلى إلى أسفل ومن الداخل للخارج', 'بمعدل ثابت طوال الحياة', 'بدون فروق فردية'], a: 1, exp: 'النمو عملية مستمرة، غير ثابتة المعدل، تخضع للفروق الفردية وتسير من العام للخاص.' },
+      { q: 'في نظرية فرويد، المرحلة التي تمتد من الولادة حتى عمر السنة هي:', opts: ['المرحلة الشرجية', 'المرحلة الفمية', 'مرحلة الكمون', 'المرحلة القضيبية'], a: 1, exp: 'المرحلة الفمية (0-1 سنة) تتركز فيها المتعة في الفم (الرضاعة).' },
+      { q: 'مرحلة الكمون عند فرويد تمتد تقريباً بين:', opts: ['0 إلى 1 سنة', '1 إلى 3 سنوات', '6 إلى 12 سنة', '12 إلى 18 سنة'], a: 2, exp: 'في مرحلة الكمون (6-12 سنة) تتجه اهتمامات الطفل للتفاعل الاجتماعي والصداقات.' },
+      { q: 'المعيار الأساسي لاعتبار علم النفس علماً قائماً بذاته هو:', opts: ['جنسية الباحث', 'المنهج العلمي المتبع', 'القدرة على قراءة الأفكار', 'الاعتماد على الحدس'], a: 1, exp: 'علم النفس لا يقتصر على الشعور فقط ولا يعتمد على التخمين، بل على المنهج العلمي.' }
+,
+      { q: 'الفرع الذي يهتم بدراسة التطور البيولوجي والجسدي للإنسان والسلالات هو:', opts: ['الأنثروبولوجيا الثقافية', 'الأنثروبولوجيا الطبيعية (الفيزيائية)', 'الإثنولوجيا', 'علم النفس الاجتماعي'], a: 1, exp: 'الأنثروبولوجيا الفيزيائية تدرس الإنسان ككائن حي وتطوره الجسدي.' },
+      { q: 'مبدأ "النمو عملية مستمرة ومتدرجة" يعني أن:', opts: ['الطفل يقفز فجأة من مرحلة لأخرى دون ارتباط', 'كل مرحلة تعتمد على سابقتها وتؤثر في تاليتها', 'النمو يتوقف عند سن 10 سنوات', 'النمو واحد عند جميع البشر'], a: 1, exp: 'النمو تراكمي ومتدرج لا يحدث بطفرات منفصلة.' },
+      { q: 'يتكون النمو البشري من جانبين أساسيين متكاملين هما:', opts: ['المادي والروحي فقط', 'النمو الكمي (الزيادة في الطول والوزن) والكيفي (تطور الوظائف والمهارات)', 'الاجتماعي والاقتصادي', 'العلمي والأدبي'], a: 1, exp: 'النمو يشمل زيادة كمية وتغيراً كيفياً نوعياً.' },
+      { q: 'في نظرية فرويد، المرحلة الشرجية تمتد عادة من:', opts: ['0 إلى 1 سنة', '1 إلى 3 سنوات', '6 إلى 12 سنة', '15 إلى 18 سنة'], a: 1, exp: 'في المرحلة الشرجية (1-3 سنوات) يبدأ الطفل في الوعي بالذات والتحكم.' }
+    ],
+    cases: [
+      { title: 'حالة 1: طفل في سن 4 سنوات يظهر مشاعر غيرة تجاه أحد الوالدين', text: 'طفل عمره 4 سنوات يظهر تعلقاً شديداً بأمه ومشاعر تنافس مع أبيه. حسب نظرية فرويد، في أي مرحلة هو وما أبرز خصائصها؟', sol: 'الطفل في المرحلة القضيبية (3-5 سنوات)، حيث يظهر الصراع الأوديبي والتعلق بالأم (أو العكس عند البنت)، وتتميز بالجرأة وحب الاستطلاع.' },
+      { title: 'حالة 2: تمييز بين بحث وصفي وبحث مقارن', text: 'باحث قام بوصف عادات وطقوس قبيلة معينة بدقة، ثم جاء باحث آخر وقارن هذه العادات بمجتمعات أخرى لاستخلاص قوانين عامة.', sol: 'عمل الباحث الأول هو الإثنوغرافيا (وصفية)، وعمل الباحث الثاني هو الإثنولوجيا (تحليلية مقارنة).' }
+    ],
+    essays: [
+      { q: 'ما هو الفرق بين الإثنوغرافيا والإثنولوجيا؟', sol: 'الإثنوغرافيا دراسة وصفية دقيقة لأسلوب حياة شعب معين. الإثنولوجيا دراسة تحليلية مقارنة للمادة الإثنوغرافية للوصول لتعميمات ونظريات.' },
+      { q: 'اذكر المبادئ العامة للنمو باختصار.', sol: 'تغيرات كمية وكيفية • عملية مستمرة ومتدرجة • معدلات غير ثابتة • تخضع للفروق الفردية • تسير من العام إلى الخاص ومن أعلى لأسفل ومن الداخل للخارج.' }
+    ],
+    cards: [
+      { f: 'الأنثروبولوجيا', fs: '(Anthropos + Logos)', b: 'علم دراسة الإنسان طبيعياً واجتماعياً وحضارياً.' },
+      { f: 'الإثنوغرافيا', fs: '(Ethnographie)', b: 'الدراسة الوصفية الدقيقة للشعوب وثقافاتها.' },
+      { f: 'الإثنولوجيا', fs: '(Ethnologie)', b: 'الدراسة التحليلية والمقارنة للبيانات الإثنوغرافية.' },
+      { f: 'المرحلة الفمية', fs: '(Stade oral: 0-1 an)', b: 'تلبية الرغبة عبر الفم والرضاعة.' },
+      { f: 'المرحلة الشرجية', fs: '(Stade anal: 1-3 ans)', b: 'الوعي بالذات ومقابلة رغبات الطفل بمطالب الخارج.' },
+      { f: 'المرحلة القضيبية', fs: '(Stade phallique: 3-5 ans)', b: 'بداية عقدة أوديب، الفضول والجرأة عند الطفل.' },
+      { f: 'مرحلة الكمون', fs: '(Latence: 6-12 ans)', b: 'تتحول الاهتمامات نحو الصداقات والمهارات الاجتماعية.' },
+      { f: 'المرحلة التناسلية', fs: '(Stade génital)', b: 'مرحلة البلوغ وتكوين العلاقات الناضجة.' },
+      { f: 'النمو من العام للخاص', fs: '(Principe de développement)', b: 'يتحكم الطفل في العضلات الكبيرة قبل الدقيقة.' },
+      { f: 'الفروق الفردية', fs: '(Différences individuelles)', b: 'كل فرد ينمو بوتيرة خاصة به تختلف عن الآخرين.' }
+    ],
+    summary: [
+      { k: 'فروع الأنثروبولوجيا', v: 'الطبيعية (الفيزيائية)، الاجتماعية، الثقافية، والتطبيقية.' },
+      { k: 'مراحل فرويد', v: 'الفمية (0-1) → الشرجية (1-3) → القضيبية (3-5) → الكمون (6-12) → التناسلية.' }
+,
+      { k: 'الإثنوغرافيا vs الإثنولوجيا', v: 'الإثنوغرافيا = دراسة وصفية دقيقة لشعب واحد • الإثنولوجيا = دراسة تحليلية ومقارنة بين الشعوب.' },
+      { k: 'المبادئ العامة للنمو', v: 'مستمر ومتدرج • كمي وكيفي • غير ثابت المعدل • فروق فردية • يسير من العام إلى الخاص ومن أعلى لأسفل.' }
+    ]
+  },
+  {
+    id: 'pharma',
+    icon: '💊',
+    accent: '#059669',
+    lang: 'fr',
+    langBadge: 'FR + ترجمة AR',
+    title: 'الصيدلة (Pharmacie)',
+    desc: 'Voies d’administration, formes galéniques, pharmacocinétique (ADME), DCI et ordonnance.',
+    qcm: [
+      {
+        q: 'Quelle voie d’administration permet d’éviter totalement l’effet de premier passage hépatique ?',
+        qTr: 'أي طريقة لإعطاء الدواء تسمح بتجنب تأثير المرور الكبدي الأول (تكسر الدواء في الكبد) تماماً؟',
+        opts: ['La voie orale (Per os)', 'La voie parentérale (IV, IM, SC)', 'La voie entérale gastrique', 'Les poudres orales'],
+        optsTr: ['عن طريق الفم', 'عن طريق الحقن (الوريدي/العضلي/تحت الجلد)', 'الطريق الهضمي المعدي', 'المساحيق الفموية'],
+        a: 1,
+        exp: 'Par voie parentérale, le médicament passe directement dans la circulation sanguine sans passer par la veine porte et le foie. | عبر الحقن يصل الدواء مباشرة للدم دون المرور بالكبد.'
+      },
+      {
+        q: 'Que signifie l’abréviation DCI en pharmacie ?',
+        qTr: 'ماذا يعني الاختصار DCI في الصيدلة؟',
+        opts: ['Dose Chimique Interne', 'Dénomination Commune Internationale', 'Distribution Clinique Immédiate', 'Durée de Conservation Initiale'],
+        optsTr: ['جرعة كيميائية داخلية', 'الاسم الدولي المشترك للمادة الفعالة', 'توزيع سريري فوري', 'مدة الصلاحية الأولية'],
+        a: 1,
+        exp: 'La DCI est attribuée par l’OMS à chaque principe actif pour éviter les confusions de marques. | الاسم الدولي المشترك تضعه منظمة الصحة العالمية لتفادي الخلط بين الأسماء التجارية.'
+      },
+      {
+        q: 'Un comprimé à libération prolongée (LP) ne doit jamais être :',
+        qTr: 'القرص مديد التحرر (LP) لا يجب أبداً أن يتم:',
+        opts: ['Avalé avec de l’eau', 'Écrasé ou croqué', 'Conservé au sec', 'Prescrit sur ordonnance'],
+        optsTr: ['بلعه بالماء', 'سحقه أو مضغه', 'حفظه في مكان جاف', 'وصفه بوصفة طبية'],
+        a: 1,
+        exp: 'Écraser un comprimé LP libère toute la dose d’un coup (risque de surdosage). | سحق القرص يطلق الجرعة دفعة واحدة ويسبب خطر التسمم.'
+      },
+      {
+        q: 'Quelle fraction du médicament lié aux protéines plasmatiques est pharmacologiquement active ?',
+        qTr: 'أي جزء من الدواء المرتبط ببروتينات البلازما في الدم هو الجزء الفعال دوائياً؟',
+        opts: ['La forme liée à l’albumine', 'La forme libre', 'La forme excrétée', 'La forme métabolisée'],
+        optsTr: ['الشكل المرتبط بالألبومين', 'الشكل الحر فقط', 'الشكل المطروح', 'الشكل المستقلب'],
+        a: 1,
+        exp: 'Seule la fraction libre du médicament peut traverser les membranes et agir. | الشكل الحر فقط هو القادر على عبور الأغشية وإعطاء مفعول.'
+      },
+      {
+        q: 'La pharmacocinétique étudie :',
+        qTr: 'حركية الدواء (Pharmacocinétique) تدرس:',
+        opts: ['L’action du médicament sur l’organisme', 'L’action de l’organisme sur le médicament (ADME)', 'Le prix des médicaments', 'La forme des boîtes'],
+        optsTr: ['تأثير الدواء على الجسم', 'تأثير الجسم على الدواء (امتصاص، توزع، استقلاب، إطراح)', 'سعر الأدوية', 'شكل العلب'],
+        a: 1,
+        exp: 'Pharmacocinétique = devenir du médicament (ADME) ; Pharmacodynamique = effet du médicament sur l’organisme.'
+      }
+,
+      { q: 'Quelle voie est utilisée en urgence pour un effet immédiat et une biodisponibilité de 100 % ?', qTr: 'أي طريق يُستخدم في الحالات الطارئة لإعطاء مفعول فوري وتوافر حيوي 100%؟', opts: ['Voie orale', 'Voie intraveineuse (IV)', 'Voie rectale', 'Voie cutanée'], optsTr: ['عن طريق الفم', 'عن طريق الوريد (IV)', 'عن طريق المستقيم', 'عن طريق الجلد'], a: 1, exp: 'La voie IV offre une biodisponibilité de 100% et une action quasi immédiate.' },
+      { q: 'Un médicament générique contient exactement le même :', qTr: 'الدواء الجنيس (Générique) يحتوي بالضبط على نفس:', opts: ['Nom commercial', 'Principe actif (DCI) et dosage', 'Emballage et couleur', 'Laboratoire fabricant'], optsTr: ['الاسم التجاري', 'المادة الفعالة والجرعة', 'العلبة واللون', 'المخبر المصنّع'], a: 1, exp: 'Le générique a la même composition qualitative et quantitative en principe actif.' },
+      { q: 'Quelle voie permet une résorption rapide en évitant l’acidité gastrique et le foie (partiellement) ?', qTr: 'أي طريق يسمح بامتصاص سريع مع تجنب حموضة المعدة؟', opts: ['Voie sublinguale', 'Voie digestive simple', 'Pommade locale', 'Collyre'], optsTr: ['تحت اللسان (Sublinguale)', 'الطريق الهضمي العادي', 'مرهم موضعي', 'قطرة عين'], a: 0, exp: 'Sous la langue, le réseau veineux est très dense et va directement vers la veine cave.' },
+      { q: 'Les effets indésirables liés à une action pharmacologique excessive (surdosage) sont de type :', qTr: 'الآثار الجانبية الناتجة عن مفعول دوائي زائد (جرعة مفرطة) هي من النوع:', opts: ['Imprévisibles (allergie)', 'Prévisibles (dose-dépendants)', 'Inexistants', 'Toujours bénins'], optsTr: ['غير متوقعة (حساسية)', 'متوقعة وتعتمد على الجرعة', 'غير موجودة', 'دائماً بسيطة'], a: 1, exp: 'Les effets indésirables dose-dépendants sont généralement prévisibles.' },
+      { q: 'Le lieu principal de l’élimination des médicaments hydrosolubles est :', qTr: 'المكان الرئيسي لإطراح الأدوية الذوابة في الماء هو:', opts: ['Le cœur', 'Les reins (voie urinaire)', 'Les ongles', 'Les muscles'], optsTr: ['القلب', 'الكليتان (عن طريق البول)', 'الأظافر', 'العضلات'], a: 1, exp: 'L’élimination rénale est la voie majeure pour les substances hydrosolubles.' }
+    ],
+    cases: [
+      { title: 'Cas 1 : Ordonnance d’un enfant de 6 ans', text: 'Vous recevez une ordonnance mentionnant le nom du médecin et le médicament, mais sans l’âge ni le poids de l’enfant (moins de 15 ans), ni la signature. Quelle est la conduite à tenir ?', sol: 'L’ordonnance est non conforme. Pour un patient de moins de 15 ans, l’âge et le poids sont obligatoires (pour vérifier la posologie), ainsi que la signature et le cachet du prescripteur. Ne pas délivrer avant validation médicale.\n\nالترجمة: الوصفة غير مكتملة قانوناً؛ يجب توفر العمر والوزن لمن هم دون 15 سنة مع التوقيع والختم قبل الصرف.' },
+      { title: 'Cas 2 : Compression d’un comprimé gastro-résistant', text: 'Un patient demande s’il peut écraser un comprimé gastro-résistant pour l’avaler plus facilement. Que répondez-vous ?', sol: 'Non, car l’enrobage gastro-résistant protège le principe actif de l’acidité gastrique afin qu’il soit libéré dans l’intestin.\n\nالترجمة: لا، لأن الغلاف يحمي المادة الفعالة من حموضة المعدة لكي تتحرر في الأمعاء.' }
+    ],
+    essays: [
+      { q: 'Quelle est la différence entre Pharmacocinétique et Pharmacodynamique ?\n(ما الفرق بين حركية الدواء وديناميكية الدواء؟)', sol: 'Pharmacocinétique = action de l’organisme sur le médicament (ADME). Pharmacodynamique = mode d’action du médicament sur l’organisme.' },
+      { q: 'Citez les 4 grandes étapes du devenir du médicament dans l’organisme.\n(اذكر المراحل الأربع لمصير الدواء في الجسم)', sol: '1) Absorption (الامتصاص) • 2) Distribution (التوزع) • 3) Métabolisme (الاستقلاب) • 4) Élimination (الإطراح).' }
+    ],
+    cards: [
+      { f: 'DCI', fs: '(الاسم الدولي المشترك)', b: 'Nom générique officiel attribué par l’OMS.', bs: 'اسم علمي موحد تضعه منظمة الصحة العالمية.' },
+      { f: 'Biodisponibilité', fs: '(التوافر الحيوي)', b: 'Fraction du médicament qui atteint la circulation sanguine.', bs: 'نسبة الدواء التي تصل فعلياً للدورة الدموية.' },
+      { f: 'Posologie', fs: '(الجرعة الدوائية)', b: 'Dose usuelle selon l’âge, le poids et la fonction rénale/hépatique.', bs: 'الكمية الموصوفة حسب العمر والوزن وحالة الكبد والكلى.' },
+      { f: 'Comprimé LP', fs: '(قرص مديد التحرر)', b: 'Libère le principe actif lentement ; ne jamais écraser.', bs: 'يحرر الدواء ببطء ولا يُسحق أبداً.' },
+      { f: 'Gastro-résistant', fs: '(مقاوم لحموضة المعدة)', b: 'Enrobage qui libère le principe actif dans l’intestin.', bs: 'غلاف يحمي الدواء ليذوب في الأمعاء فقط.' },
+      { f: 'ADME', fs: '(مراحل حركية الدواء)', b: 'Absorption, Distribution, Métabolisme, Élimination.', bs: 'الامتصاص، التوزع، الاستقلاب، الإطراح.' },
+      { f: 'Fraction libre', fs: '(الجزء الحر من الدواء)', b: 'Seule fraction pharmacologiquement active.', bs: 'الجزء غير المرتبط بالبروتينات وهو الفعال فقط.' },
+      { f: 'Effet 1er passage hépatique', fs: '(المرور الكبدي الأول)', b: 'Dégradation partielle dans le foie avant le sang (évité par IV/IM).', bs: 'تكسر جزء من الدواء في الكبد قبل الوصول للدم.' },
+      { f: 'Pharmacodynamique', fs: '(ديناميكية الدواء)', b: 'Action du médicament sur l’organisme.', bs: 'كيف يؤثر الدواء على الجسم.' },
+      { f: 'Contre-indication absolue', fs: '(مضاد استطباب مطلق)', b: 'Médicament interdit quel que soit le bénéfice.', bs: 'ممنوع إعطاؤه مهما كانت الفائدة.' }
+    ],
+    summary: [
+      { k: 'Voie entérale', v: 'Administration par le tube digestif : orale (per os), sublinguale, rectale.', vAr: 'الطريق الهضمي: عن طريق الفم، تحت اللسان، أو المستقيم.' },
+      { k: 'Voie parentérale', v: 'IV (intraveineuse), IM (intramusculaire), SC (sous-cutanée) — évite le premier passage hépatique.', vAr: 'الطريق الحقني: وريدي، عضلي، تحت الجلد — يتجنب المرور الكبدي الأول.' },
+      { k: 'Origines des médicaments', v: 'Végétale (morphine, digitaline, quinine), animale (insuline, héparine), synthétique.', vAr: 'مصادر الأدوية: نباتية، حيوانية، ومصنّعة كيميائياً.' },
+      { k: 'Pharmacocinétique vs Pharmacodynamique', v: 'Pharmacocinétique = action de l’organisme sur le médicament (ADME). Pharmacodynamique = action du médicament sur l’organisme.', vAr: 'حركية الدواء = تأثير الجسم على الدواء (ADME). ديناميكية الدواء = تأثير الدواء على الجسم.' },
+      { k: 'Les 4 étapes ADME', v: '1) Absorption • 2) Distribution • 3) Métabolisme (foie) • 4) Élimination (reins).', vAr: 'مراحل مصير الدواء: الامتصاص، التوزع، الاستقلاب (الكبد)، الإطراح (الكلى).' },
+      { k: 'DCI (Dénomination Commune Internationale)', v: 'Nom scientifique officiel attribué par l’OMS à chaque principe actif.', vAr: 'الاسم الدولي المشترك للمادة الفعالة تضعه منظمة الصحة العالمية.' },
+      { k: 'Médicament générique', v: 'Même principe actif (DCI), même dosage et même forme pharmaceutique que le princeps.', vAr: 'الدواء الجنيس يحتوي على نفس المادة الفعالة والجرعة والشكل الصيدلاني للدواء الأصلي.' },
+      { k: 'Comprimés LP et gastro-résistants (GR)', v: 'Ne jamais écraser, casser ni croquer (risque de surdosage ou destruction par l’acidité gastrique).', vAr: 'الأقراص مديدة التحرر أو المقاومة للحموضة لا تُسحق ولا تُمضغ أبداً.' },
+      { k: 'Ordonnance pédiatrique (< 15 ans)', v: 'Mentions obligatoires : âge, poids de l’enfant, date, signature et cachet du prescripteur.', vAr: 'شروط الوصفة للأطفال دون 15 سنة: العمر والوزن والتاريخ والتوقيع والختم.' }
+    ]
+  },
+  {
+    id: 'hygiene',
+    icon: '🧼',
+    accent: '#0d9488',
+    lang: 'fr',
+    langBadge: 'FR + ترجمة AR',
+    title: 'النظافة الاستشفائية (Hygiène hospitalière)',
+    desc: 'Infections nosocomiales, lavage des mains, désinfection, stérilisation et déchets DASRI.',
+    qcm: [
+      {
+        q: 'Quelle est la durée minimale du lavage simple des mains ?',
+        qTr: 'ما هي المدة الدنيا للغسل البسيط لليدين؟',
+        opts: ['10 secondes', '30 secondes', '3 minutes', '6 minutes'],
+        optsTr: ['10 ثوانٍ', '30 ثانية', '3 دقائق', '6 دقائق'],
+        a: 1,
+        exp: 'Simple = 30 sec (savon doux) • Antiseptique = 1 min • Chirurgical = 6 min (en 3 temps).'
+      },
+      {
+        q: 'Quel est le plateau thermique standard de l’autoclave (vapeur d’eau) ?',
+        qTr: 'ما هي درجة الحرارة والمدة القياسية للتعقيم بالأوتوكلاف (البخار)؟',
+        opts: ['134°C pendant 10 min (ou 121°C / 20 min)', '80°C pendant 1 min', '180°C pendant 30 min', '66°C pendant 30 min'],
+        optsTr: ['134°م لمدة 10 د (أو 121°م لمدة 20 د)', '80°م لدقيقة واحدة', '180°م لـ 30 د (بوبينيل)', '66°م لـ 30 د (بسترة)'],
+        a: 0,
+        exp: 'L’autoclave est la méthode de référence : 134°C / 10 min ou 121°C / 20 min.'
+      },
+      {
+        q: 'Une infection de plaie opératoire est dite nosocomiale si elle survient dans un délai de :',
+        qTr: 'تُعتبر عدوى الجرح العملي عدوى استشفائية إذا ظهرت خلال مدة:',
+        opts: ['48 heures uniquement', '30 jours (ou 1 an si implant/prothèse)', '5 ans', '24 heures'],
+        optsTr: ['48 ساعة فقط', '30 يوماً (أو سنة في حال وجود طرف صناعي/غرسة)', '5 سنوات', '24 ساعة'],
+        a: 1,
+        exp: 'Pour les plaies opératoires : 30 jours ; en cas d’implant ou prothèse : 1 an.'
+      },
+      {
+        q: 'Quelle couleur de tenue professionnelle porte généralement le personnel paramédical de base ?',
+        qTr: 'ما لون الزي المهني الأساسي للطاقم الشبه طبي؟',
+        opts: ['Blanche', 'Jaune', 'Rose', 'Noire'],
+        optsTr: ['أبيض', 'أصفر (للاستعجالات)', 'وردي (للقابلات)', 'أسود'],
+        a: 0,
+        exp: 'Blanche = paramédical/médical • Rose = sage-femme • Vert = anesthésie • Bleu = bloc • Jaune = urgences.'
+      },
+      {
+        q: 'Quel terme désigne l’élimination des germes sur des TISSUS VIVANTS (peau, plaie) ?',
+        qTr: 'أي مصطلح يعني القضاء على الميكروبات فوق الأنسجة الحية (الجلد/الجروح)؟',
+        opts: ['Antisepsie', 'Désinfection', 'Stérilisation au Poupinel', 'Détergence'],
+        optsTr: ['التطهير الحيوي (Antisepsie)', 'تطهير الأسطح الجامدة (Désinfection)', 'التعقيم بالحرارة الجافة', 'التنظيف بالصابون'],
+        a: 0,
+        exp: 'Antiseptique = tissus vivants ; Désinfectant = matières inertes.'
+      }
+,
+      { q: 'Quelle est la durée du lavage antiseptique (hygiénique) des mains ?', qTr: 'ما هي مدة الغسل المطهر لليدين؟', opts: ['10 secondes', '1 minute', '6 minutes', '15 minutes'], optsTr: ['10 ثوانٍ', 'دقيقة واحدة', '6 دقائق', '15 دقيقة'], a: 1, exp: 'Lavage simple : 30s • Antiseptique : 1min • Chirurgical : 6min.' },
+      { q: 'Quel matériel médical utilise la chaleur sèche pour stériliser ?', qTr: 'أي جهاز تعقيم يستخدم الحرارة الجافة؟', opts: ['L’autoclave', 'Le Poupinel', 'La pasteurisation', 'L’eau savonneuse'], optsTr: ['الأوتوكلاف (بخار)', 'فرن بوبينيل (حرارة جافة)', 'البسترة', 'الماء والصابون'], a: 1, exp: 'Le Poupinel fonctionne à l’air chaud sec (ex : 180°C / 30 min).' },
+      { q: 'La friction hydro-alcoolique (SHA) s’effectue sur des mains :', qTr: 'يتم فرك اليدين بالمحلول الكحولي (SHA) على يدين:', opts: ['Mouillées et sales', 'Visuellement propres et sèches', 'Recouvertes de sang', 'Avec des gants'], optsTr: ['مبللتين ومتسختين', 'نظيفتين ظاهرياً وجافتين', 'ملوثتين بالدم', 'مع ارتداء القفازات'], a: 1, exp: 'La SHA remplace le lavage simple uniquement si les mains sont propres et sèches.' },
+      { q: 'Une infection est dite nosocomiale si elle apparaît après au moins :', qTr: 'تُعتبر العدوى استشفائية إذا ظهرت بعد الدخول للمستشفى بمدة لا تقل عن:', opts: ['2 heures', '48 heures', '6 heures', '10 minutes'], optsTr: ['ساعتين', '48 ساعة', '6 ساعات', '10 دقائق'], a: 1, exp: 'Le délai classique est de 48h après l’admission (30 jours pour plaie opératoire).' }
+    ],
+    cases: [
+      { title: 'Cas 1 : Désinfection d’instruments souillés de sang', text: 'Un soignant applique directement un désinfectant sur un instrument recouvert de sang sans lavage préalable. Pourquoi est-ce une erreur ?', sol: 'Selon la loi relative aux inhibiteurs, la présence de matières organiques (sang, pus) inactive les désinfectants. Il faut toujours décontaminer, nettoyer (détergence), rincer et sécher avant de désinfecter ou stériliser.\n\nالترجمة: وجود الدم والمواد العضوية يبطل مفعول المطهر؛ يجب الغسل والشطف والتجفيف أولاً.' }
+    ],
+    essays: [
+      { q: 'Quelle est la différence entre Antisepsie et Désinfection ?', qAr: 'ما الفرق بين Antisepsie و Désinfection؟', sol: 'Antisepsie : appliquée sur les tissus vivants (peau, muqueuses). Désinfection : appliquée sur les milieux/objets inertes (surfaces, instruments).' },
+      { q: 'Citez les 3 types de lavage des mains et leurs durées minimales.', qAr: 'اذكر أنواع غسل اليدين الثلاثة ومدة كل نوع.', sol: '1) Simple : 30 sec (savon doux). 2) Antiseptique : 1 min (savon antiseptique). 3) Chirurgical : 6 min en 3 temps.' },
+      { q: 'Comparez l’autoclave et le Poupinel (température, durée, agent).', qAr: 'قارن بين الأوتوكلاف والبوبينيل (الطريقة، الحرارة، والمدة).', sol: 'Autoclave : vapeur d’eau sous pression (134°C / 10 min ou 121°C / 20 min). Poupinel : chaleur sèche (180°C / 30 min).' }
+    ],
+    cards: [
+      { f: 'DASRI', fs: '(نفايات النشاطات العلاجية المعدية)', b: 'Déchets contaminés par sang, cultures ou agents infectieux.', bs: 'نفايات ملوثة بالدم أو المزارع أو العوامل المعدية.' },
+      { f: 'Autoclave', fs: '(التعقيم بالبخار)', b: '134°C / 10 min ou 121°C / 20 min.', bs: '134°م لمدة 10 دقائق أو 121°م لمدة 20 دقيقة.' },
+      { f: 'Poupinel', fs: '(الحرارة الجافة)', b: '180°C / 30 min • 170°C / 1h • 160°C / 2h.', bs: '180°م / 30 دقيقة • 170°م / ساعة • 160°م / ساعتان.' },
+      { f: 'Lavage simple', fs: '(الغسل البسيط لليدين)', b: 'Savon doux pendant 30 secondes.', bs: 'بالصابون اللطيف لمدة 30 ثانية.' },
+      { f: 'Lavage antiseptique', fs: '(الغسل المطهر لليدين)', b: 'Savon antiseptique pendant 1 minute.', bs: 'بالصابون المطهر لمدة دقيقة واحدة.' },
+      { f: 'Lavage chirurgical', fs: '(الغسل الجراحي لليدين)', b: 'En 3 temps pendant 6 minutes.', bs: 'على 3 مراحل لمدة 6 دقائق.' },
+      { f: 'Antisepsie', fs: '(تطهير الأنسجة الحية)', b: 'Élimination des germes sur la peau ou plaie vivante.', bs: 'القضاء على الجراثيم فوق الجلد أو الجرح الحي.' },
+      { f: 'Désinfection', fs: '(تطهير الأسطح الجامدة)', b: 'Élimination des germes sur objets/surfaces inertes.', bs: 'القضاء على الجراثيم فوق الأشياء أو الأسطح الجامدة.' },
+      { f: 'Asepsie', fs: '(التعقيم الوقائي)', b: 'Préserver un milieu de toute souillure microbienne.', bs: 'الحفاظ على الوسط خالياً من أي تلوث ميكروبي.' },
+      { f: 'Infection nosocomiale', fs: '(عدوى استشفائية)', b: 'Apparaît ≥ 48h après admission (ou 30j post-op / 1 an si implant).', bs: 'تظهر بعد 48 ساعة فأكثر من الدخول (أو 30 يوماً بعد الجراحة / سنة في حال وجود غرسة).' }
+    ],
+    summary: [
+      { k: 'Lavage des mains (durées)', v: 'Simple : 30 sec (savon doux) • Antiseptique : 1 min • Chirurgical : 6 min (en 3 temps).', vAr: 'غسل اليدين: البسيط 30 ثانية • المطهر دقيقة واحدة • الجراحي 6 دقائق (3 مراحل).' },
+      { k: 'Antisepsie vs Désinfection', v: 'Antisepsie : tissus vivants (peau, plaie). Désinfection : surfaces et objets inertes.', vAr: 'Antisepsie على الأنسجة الحية (الجلد/الجرح) • Désinfection على الأسطح والأدوات الجامدة.' },
+      { k: 'Autoclave vs Poupinel', v: 'Autoclave (vapeur d’eau) : 134°C / 10 min ou 121°C / 20 min. Poupinel (chaleur sèche) : 180°C / 30 min.', vAr: 'الأوتوكلاف (بخار): 134°م / 10د أو 121°م / 20د. البوبينيل (حرارة جافة): 180°م / 30د.' },
+      { k: 'Infection nosocomiale', v: 'Infection acquise à l’hôpital apparaissant ≥ 48h après admission (30j plaie opératoire / 1 an si implant).', vAr: 'العدوى الاستشفائية تظهر بعد ≥ 48 ساعة من الدخول (30 يوماً للجرح العملي / سنة للغرسات).' },
+      { k: 'Loi 01-19 (Algérie)', v: 'Relative à la gestion, au contrôle et à l’élimination des déchets hospitaliers (DASRI).', vAr: 'قانون تسيير ومراقبة وإزالة النفايات الاستشفائية.' }
+    ]
+  },
+  {
+    id: 'soins',
+    icon: '🩺',
+    accent: '#db2777',
+    lang: 'fr',
+    langBadge: 'FR + ترجمة AR',
+    title: 'العلاجات الأساسية (Soins de base)',
+    desc: 'Paramètres vitaux (TA, T°), dossier médical, accueil du malade et visite médicale.',
+    qcm: [
+      {
+        q: 'Chez l’adulte, la tension artérielle (TA) est dite normale (physiologique) si :',
+        qTr: 'عند البالغ، يُعتبر ضغط الدم طبيعياً إذا كان:',
+        opts: ['Systolique < 140 mmHg et Diastolique < 90 mmHg', 'Systolique > 160 mmHg', 'Systolique < 80 mmHg', 'Diastolique > 100 mmHg'],
+        optsTr: ['الانقباضي أقل من 140 والانبساطي أقل من 90', 'الانقباضي أكبر من 160', 'الانقباضي أقل من 80', 'الانبساطي أكبر من 100'],
+        a: 0,
+        exp: 'HTA si Maxima > 14 cmHg et Minima > 9 cmHg ; Hypotension si Maxima < 9 cmHg.'
+      },
+      {
+        q: 'Quelle est la couleur réglementaire pour transcrire la TA sur la feuille de température ?',
+        qTr: 'ما هو اللون المعتمد لتسجيل ضغط الدم على ورقة الحرارة؟',
+        opts: ['Bleu', 'Rouge', 'Noir', 'Vert'],
+        optsTr: ['أزرق', 'أحمر', 'أسود', 'أخضر'],
+        a: 2,
+        exp: 'La tension artérielle est transcrite en couleur NOIRE sur la feuille de T° et de surveillance.'
+      },
+      {
+        q: 'L’hypothermie est une urgence caractérisée par une température inférieure à :',
+        qTr: 'انخفاض الحرارة (Hypothermie) حالة طارئة تكون فيها الحرارة أقل من:',
+        opts: ['37°C', '36.5°C', '35°C', '38°C'],
+        optsTr: ['37°م', '36.5°م', '35°م', '38°م'],
+        a: 2,
+        exp: 'Hypothermie < 35°C ; Hyperthermie > 38°C.'
+      },
+      {
+        q: 'Avant de mesurer la TA, le patient doit rester au repos pendant environ :',
+        qTr: 'قبل قياس ضغط الدم، يجب أن يستريح المريض لمدة حوالي:',
+        opts: ['15 minutes', '1 minute', '2 heures', 'Sans repos'],
+        optsTr: ['15 دقيقة', 'دقيقة واحدة', 'ساعتين', 'بدون راحة'],
+        a: 0,
+        exp: 'Repos de 15 minutes à distance de toute émotion ou effort physique.'
+      }
+,
+      { q: 'On parle d’hypotension artérielle chez l’adulte lorsque la Maxima (systolique) est :', qTr: 'نتكلم عن هبوط ضغط الدم عندما يكون الضغط الانقباضي:', opts: ['< 9 cmHg (90 mmHg)', '> 14 cmHg (140 mmHg)', '= 12 cmHg', '> 18 cmHg'], optsTr: ['أقل من 90 ملم زئبق', 'أكبر من 140 ملم زئبق', 'يساوي 120', 'أكبر من 180'], a: 0, exp: 'Hypotension : Maxima < 9 cmHg (90 mmHg).' },
+      { q: 'Quel organe est le principal producteur de chaleur au repos ?', qTr: 'أي عضو هو المنتج الرئيسي للحرارة في الجسم وقت الراحة؟', opts: ['La peau', 'Le foie (et les muscles)', 'Les os', 'Les poumons'], optsTr: ['الجلد', 'الكبد (والعضلات)', 'العظام', 'الرئتان'], a: 1, exp: 'Thermogenèse : foie et muscles ; Thermolyse : peau et poumons.' },
+      { q: 'Le brassard du tensiomètre doit être placé à environ :', qTr: 'يجب وضع ربطة جهاز قياس الضغط على بُعد حوالي:', opts: ['2 à 3 cm au-dessus du pli du coude', 'Sur le poignet uniquement', 'Sur l’épaule', 'Sur le cou'], optsTr: ['2 إلى 3 سم فوق ثنية المرفق', 'على المعصم فقط', 'على الكتف', 'على الرقبة'], a: 0, exp: 'Un brassard bien positionné garantit une mesure fiable de la TA.' }
+    ],
+    cases: [
+      { title: 'Cas 1 : Mesure de la TA sans respect du protocole', text: 'Un patient vient d’arriver en courant dans le service. L’étudiant lui prend immédiatement la TA debout et trouve 155/95 mmHg. Peut-on conclure à une HTA ?', sol: 'Non ! Il faut d’abord mettre le patient au repos 15 minutes, en position assise ou couchée, placer le brassard 2-3 cm au-dessus du pli du coude et mesurer à nouveau.\n\nالترجمة: لا؛ يجب إراحته 15 دقيقة جالساً أو مستلقياً وإعادة القياس بالطريقة الصحيحة.' }
+    ],
+    essays: [
+      { q: 'Quelles sont les 5 dimensions du soin ?', qAr: 'ما هي الأبعاد الخمسة للعناية التمريضية؟', sol: '1) Éducative • 2) Préventive • 3) Maintenance • 4) Curative • 5) Palliative.' },
+      { q: 'Décrivez le protocole correct pour mesurer la tension artérielle (TA).', qAr: 'اشرح البروتوكول الصحيح لقياس ضغط الدم.', sol: 'Repos 15 minutes avant la mesure, position assise ou couchée, brassard placé 2 à 3 cm au-dessus du pli du coude, transcription en NOIR sur la feuille de température.' },
+      { q: 'Quelle est la différence entre Hypothermie et Hyperthermie ?', qAr: 'ما الفرق بين انخفاض وارتفاع درجة الحرارة؟', sol: 'Hypothermie : T° < 35°C (urgence). Hyperthermie : T° > 38°C. Température normale : 36,5°C à 37,5°C.' }
+    ],
+    cards: [
+      { f: 'TA Systolique (Maxima)', fs: '(الضغط الانقباضي)', b: 'Pression quand le cœur se contracte (< 140 mmHg).', bs: 'الضغط عندما ينقبض القلب (< 140 ملم زئبق).' },
+      { f: 'TA Diastolique (Minima)', fs: '(الضغط الانبساطي)', b: 'Pression quand le cœur se relâche (< 90 mmHg).', bs: 'الضغط عندما يرتخي القلب (< 90 ملم زئبق).' },
+      { f: 'Couleur de la TA', fs: '(لون تدوين الضغط)', b: 'Transcrite en NOIR sur la feuille de température.', bs: 'يُدوَّن باللون الأسود على ورقة درجة الحرارة.' },
+      { f: 'Repos avant TA', fs: '(الراحة قبل قياس الضغط)', b: '15 minutes au repos avant la mesure.', bs: '15 دقيقة من الراحة قبل القياس.' },
+      { f: 'Hypothermie', fs: '(انخفاض الحرارة)', b: 'Température < 35°C (urgence).', bs: 'درجة الحرارة أقل من 35°م (حالة طارئة).' },
+      { f: 'Hyperthermie', fs: '(ارتفاع الحرارة)', b: 'Température > 38°C.', bs: 'درجة الحرارة أعلى من 38°م.' },
+      { f: 'HTA', fs: '(ارتفاع ضغط الدم)', b: 'Maxima > 14 cmHg et Minima > 9 cmHg.', bs: 'الضغط الأعظمي > 14 سم زئبق والأدنى > 9 سم زئبق.' },
+      { f: 'Dossier médical', fs: '(الملف الطبي)', b: 'Contient billet de salle, T°, examens, ECG, prescriptions.', bs: 'يحتوي على تذكرة القاعة، الحرارة، الفحوصات، تخطيط القلب والوصفات.' },
+      { f: '5 dimensions du soin', fs: '(أبعاد العناية التمريضية)', b: 'Éducative, préventive, maintenance, curative, palliative.', bs: 'تثقيفية، وقائية، محافظة، علاجية، وتلطيفية.' }
+    ],
+    summary: [
+      { k: 'Tension artérielle (TA) normale', v: 'Chez l’adulte : Systolique (Maxima) < 140 mmHg et Diastolique (Minima) < 90 mmHg.', vAr: 'ضغط الدم الطبيعي للبالغ: الانقباضي < 140 والانبساطي < 90.' },
+      { k: 'Transcription des constantes', v: 'TA transcrite en NOIR sur la feuille de température.', vAr: 'يُدوّن ضغط الدم باللون الأسود على ورقة الحرارة.' },
+      { k: 'Protocole de mesure de la TA', v: 'Repos de 15 minutes avant la mesure ; brassard placé 2 à 3 cm au-dessus du pli du coude.', vAr: 'راحة 15 دقيقة قبل القياس؛ وربطة الجهاز فوق ثنية المرفق بـ 2 إلى 3 سم.' },
+      { k: 'Température (T°)', v: 'Normale : 36.5°–37.5°C • Hypothermie < 35°C (urgence) • Hyperthermie > 38°C.', vAr: 'الحرارة: الطبيعية 36.5°–37.5°م • الانخفاض < 35°م • الارتفاع > 38°م.' },
+      { k: 'Thermorégulation', v: 'Production : foie et muscles. Déperdition : poumons et peau.', vAr: 'تنظيم الحرارة: الإنتاج (الكبد والعضلات) والفقدان (الرئتان والجلد).' },
+      { k: 'Les 5 dimensions du soin', v: 'Éducative, préventive, maintenance, curative et palliative.', vAr: 'الأبعاد الخمسة للعناية: تثقيفية، وقائية، محافظة، علاجية، وتلطيفية.' }
+    ]
+  },
+  {
+    id: 'methodo',
+    icon: '📝',
+    accent: '#d97706',
+    lang: 'fr',
+    langBadge: 'FR + ترجمة AR',
+    title: 'المنهجية (Méthodologie)',
+    desc: 'Prise de notes (Cornell), résumé, communication écrite et écrits administratifs (CV, rapport).',
+    qcm: [
+      {
+        q: 'Comment corrige-t-on une erreur écrite dans un dossier patient ?',
+        qTr: 'كيف نصحح خطأً مكتوباً داخل ملف المريض؟',
+        opts: ['Avec du correcteur blanc', 'En arrachant la page', 'On barre d’un trait lisible, on écrit « annulé », puis date et signature', 'On efface au crayon'],
+        optsTr: ['باستعمال المبيض', 'بتمزيق الصفحة', 'نشطب بخط واحد، نكتب "ملغى/annulé"، ونؤرخ ونوقع', 'نمسح بقلم الرصاص'],
+        a: 2,
+        exp: 'Pour des raisons juridiques, la trace initiale doit rester lisible.'
+      },
+      {
+        q: 'Dans la méthode Cornell, la page est divisée en combien de zones ?',
+        qTr: 'في طريقة Cornell لأخذ النقاط، تُقسم الصفحة إلى كم منطقة؟',
+        opts: ['2 zones', '3 zones (notes, mots-clés, résumé)', '5 zones', '1 zone linéaire'],
+        optsTr: ['منطقتان', '3 مناطق (الملاحظات، الكلمات المفتاحية، الملخص)', '5 مناطق', 'منطقة واحدة'],
+        a: 1,
+        exp: 'Droite : notes • Gauche : mots-clés • Bas : résumé.'
+      },
+      {
+        q: 'Quel registre de langue est adapté à un rapport destiné au directeur ?',
+        qTr: 'ما هو مستوى اللغة المناسب لتقرير موجه إلى المدير؟',
+        opts: ['Familier', 'Courant', 'Soutenu', 'Oral'],
+        optsTr: ['العامي/اليومي', 'العادي', 'الرسمي الراقي (Soutenu)', 'الشفهي'],
+        a: 2,
+        exp: 'Tout courrier ou rapport hiérarchique exige le registre soutenu.'
+      }
+,
+      { q: 'La structure recommandée pour une lettre de motivation efficace est :', qTr: 'الهيكلة الموصى بها لرسالة التحفيز الفعالة هي:', opts: ['Vous / Moi / Nous', 'Je / Je / Je', 'Long roman de 4 pages', 'Liste sans politesse'], optsTr: ['أنتم (المؤسسة) / أنا / نحن معاً', 'التركيز على أنا فقط', '4 صفحات طويلة', 'قائمة بدون تحية'], a: 0, exp: 'Plan en 3 paragraphes : Vous (entreprise) → Moi (profil) → Nous (collaboration).' },
+      { q: 'Pour être fidèle, un résumé de texte doit :', qTr: 'لكي يكون التلخيص أميناً للنص الأصلي، يجب أن:', opts: ['Ajouter votre avis personnel', 'Réduire au 1/3 ou 1/4 sans déformer les idées', 'Copier mot à mot tout le texte', 'Changer le sens'], optsTr: ['يضيف رأيك الشخصي', 'يقلص للثلث أو الربع دون تحريف الأفكار', 'ينسخ كل النص حرفياً', 'يغير المعنى'], a: 1, exp: 'Le résumé est concis, objectif, fidèle et reformulé.' },
+      { q: 'Quelle est la longueur idéale d’un CV pour un jeune diplômé ?', qTr: 'ما هو الطول المثالي للسيرة الذاتية لمتخرج جديد؟', opts: ['1 page', '5 pages', '10 pages', 'Demi-ligne'], optsTr: ['صفحة واحدة', '5 صفحات', '10 صفحات', 'نصف سطر'], a: 0, exp: 'Clair, aéré et synthétique : 1 page maximum pour un débutant.' }
+    ],
+    cases: [
+      { title: 'Cas 1 : Objectivité dans les transmissions', text: 'Réécrivez de manière objective : « Le malade est capricieux et pénible, il fait exprès de ne pas manger. »', sol: '« Le patient refuse de prendre son repas. » (On décrit des faits observables sans jugement).\n\nالترجمة: نكتب "رفض المريض تناول وجبته" فقط دون أحكام شخصية.' }
+    ],
+    essays: [
+      { q: 'Que signifie « Ce qui n’est pas écrit n’a pas été fait » ?', qAr: 'ماذا تعني قاعدة ما لم يُكتب لم يُنجز؟', sol: 'Toute observation ou soin non consigné par écrit ne peut pas être prouvé juridiquement en cas de litige.' },
+      { q: 'Comment corrige-t-on une erreur dans un dossier patient ?', qAr: 'كيف نصحح خطأً في ملف المريض؟', sol: 'Ne jamais utiliser de correcteur : barrer d’un trait lisible, écrire « annulé », dater et signer.' },
+      { q: 'Expliquez les 3 zones de la méthode Cornell.', qAr: 'اشرح المناطق الثلاث لطريقة Cornell في أخذ الملاحظات.', sol: 'Droite : notes détaillées du cours. Gauche : mots-clés et questions. Bas : résumé synthétique en quelques lignes.' }
+    ],
+    cards: [
+      { f: 'CV Antéchronologique', fs: '(سيرة ذاتية من الأحدث للأقدم)', b: 'Diplômes et expériences classés du plus récent au plus ancien.', bs: 'الشهادات والخبرات مرتبة من الأحدث إلى الأقدم.' },
+      { f: 'Lettre de motivation', fs: '(رسالة التحفيز)', b: 'Structure en 3 parties : Vous / Moi / Nous.', bs: 'هيكلة من 3 أجزاء: أنتم / أنا / نحن.' },
+      { f: 'Registre soutenu', fs: '(اللغة الرسمية)', b: 'Utilisé pour les rapports et lettres à la hiérarchie.', bs: 'يُستخدم في التقارير والمراسلات الموجهة إلى التسلسل الإداري.' },
+      { f: 'Méthode Cornell', fs: '(طريقة كورنيل)', b: '3 zones : notes (droite), mots-clés (gauche), résumé (bas).', bs: '3 مناطق: الملاحظات (يمين)، الكلمات المفتاحية (يسار)، الملخص (أسفل).' },
+      { f: 'Correction dossier', fs: '(تصحيح خطأ بالملف)', b: 'Barrer d’un trait, écrire « annulé », dater et signer.', bs: 'الشطب بخط واحد، كتابة «ملغى»، ثم التأريخ والتوقيع.' },
+      { f: 'Objectivité', fs: '(الموضوعية)', b: 'Rapporter des faits observables sans jugement personnel.', bs: 'نقل وقائع قابلة للملاحظة دون أي حكم شخصي.' },
+      { f: 'Résumé', fs: '(التلخيص)', b: 'Réduire au 1/3 ou 1/4, fidèle, concis et reformulé.', bs: 'التقليص إلى الثلث أو الربع، أمين ومختصر ومُعاد الصياغة.' },
+      { f: 'Règle d’or écrite', fs: '(القاعدة الذهبية)', b: '« Ce qui n’est pas écrit n’a pas été fait ».', bs: '« ما لم يُكتب لم يُنجز ».' }
+    ],
+    summary: [
+      { k: 'Résumé de texte', v: 'Réduire au 1/3 ou au 1/4 : fidèle, concis, objectif et reformulé (sans avis personnel).', vAr: 'التلخيص: تقليص للثلث أو الربع، أمين ومختصر وموضوعي بدون رأي شخصي.' },
+      { k: 'Méthode Cornell', v: '3 zones : notes détaillées (droite), mots-clés/questions (gauche), résumé synthétique (bas).', vAr: 'طريقة كورنيل: 3 مناطق (الملاحظات يمين، الكلمات المفتاحية يسار، الملخص أسفل).' },
+      { k: 'Correction dans le dossier patient', v: 'Ne jamais utiliser de correcteur : barrer d’un trait lisible, écrire « annulé », dater et signer.', vAr: 'تصحيح خطأ في ملف المريض: يُمنع المبيض؛ نشطب بخط واحد، نكتب annulé، نؤرخ ونوقع.' },
+      { k: 'Structure d’une lettre de motivation', v: 'Plan en 3 paragraphes : Vous (établissement) / Moi (profil) / Nous (collaboration).', vAr: 'هيكلة رسالة التحفيز: أنتم (المؤسسة) / أنا (مؤهلاتي) / نحن (التعاون).' }
+    ]
+  },
+  {
+    id: 'anat',
+    icon: '🫀',
+    accent: '#be123c',
+    lang: 'fr',
+    langBadge: 'FR + ترجمة AR',
+    title: 'التشريح (Anatomie — Cardio & Articulations)',
+    desc: 'Système cardiovasculaire et biomécanique articulaire (après exclusion des chapitres déjà examinés).',
+    qcm: [
+      {
+        q: 'Combien de cavités possède le cœur humain ?',
+        qTr: 'كم عدد تجاويف قلب الإنسان؟',
+        opts: ['2 cavités', '3 cavités', '4 cavités (2 oreillettes et 2 ventricules)', '5 cavités'],
+        optsTr: ['تجويفان', '3 تجاويف', '4 تجاويف (أذينان وبطينان)', '5 تجاويف'],
+        a: 2,
+        exp: 'Le cœur comporte 2 oreillettes (droite/gauche) et 2 ventricules (droit/gauche).'
+      },
+      {
+        q: 'Quels vaisseaux transportent le sang du cœur vers les organes ?',
+        qTr: 'أي أوعية دموية تنقل الدم من القلب نحو الأعضاء؟',
+        opts: ['Les artères', 'Les veines', 'Les lymphatiques', 'Les nerfs'],
+        optsTr: ['الشرايين', 'الأوردة', 'الأوعية اللمفاوية', 'الأعصاب'],
+        a: 0,
+        exp: 'Les artères partent du cœur (efférents) ; les veines reviennent au cœur (afférents).'
+      },
+      {
+        q: 'Quel tissu recouvre les surfaces articulaires dans une articulation synoviale (diarthrose) ?',
+        qTr: 'أي نسيج يغطي سطوح المفاصل في المفصل الزلالي؟',
+        opts: ['Le cartilage articulaire (hyalin)', 'L’émail', 'Le tissu adipeux', 'La peau'],
+        optsTr: ['الغضروف المفصلي الزجاجي', 'المينا', 'النسيج الدهني', 'الجلد'],
+        a: 0,
+        exp: 'Le cartilage hyalin réduit les frottements et absorbe les chocs articulaires.'
+      }
+,
+      { q: 'Quel vaisseau transporte le sang oxygéné des poumons vers l’oreillette gauche ?', qTr: 'أي وعاء ينقل الدم المؤكسج من الرئتين إلى الأذين الأيسر؟', opts: ['Les veines pulmonaires', 'L’artère pulmonaire', 'La veine cave inférieure', 'L’aorte abdominale'], optsTr: ['الأوردة الرئوية', 'الشريان الرئوي', 'الوريد الأجوف السفلي', 'الأبهر البطني'], a: 0, exp: 'Les veines pulmonaires sont les seules veines transportant du sang riche en O2.' },
+      { q: 'Quel type d’articulation est totalement immobile (ex : sutures du crâne) ?', qTr: 'أي نوع من المفاصل يكون غير متحرك تماماً (مثل دروز الجمجمة)؟', opts: ['Synarthrose', 'Diarthrose', 'Amphiarthrose', 'Articulation synoviale'], optsTr: ['مفصل ثابت (Synarthrose)', 'مفصل متحرك', 'مفصل نصف متحرك', 'مفصل زلالي'], a: 0, exp: 'Synarthrose = immobile ; Amphiarthrose = semi-mobile ; Diarthrose = très mobile.' },
+      { q: 'La grande circulation (systémique) part de :', qTr: 'الدورة الدموية الكبرى (الجهازية) تنطلق من:', opts: ['Ventricule gauche (via l’aorte)', 'Ventricule droit', 'Oreillette droite', 'Poumons'], optsTr: ['البطين الأيسر (عبر الشريان الأبهر)', 'البطين الأيمن', 'الأذين الأيمن', 'الرئتين'], a: 0, exp: 'Le ventricule gauche éjecte le sang oxygéné dans l’aorte vers tout l’organisme.' },
+      { q: 'Les valvules veineuses servent principalement à :', qTr: 'تعمل الصمامات الموجودة داخل الأوردة بشكل رئيسي على:', opts: ['Empêcher le reflux du sang vers le bas', 'Pomper l’air', 'Produire des globules rouges', 'Digérer les lipides'], optsTr: ['منع رجوع الدم للأسفل (ضمان عودته للقلب)', 'ضخ الهواء', 'إنتاج كريات الدم الحمراء', 'هضم الدهون'], a: 0, exp: 'Elles assurent un retour veineux unidirectionnel vers le cœur.' }
+    ],
+    cases: [
+      { title: 'Cas 1 : Petite vs Grande circulation', text: 'Expliquez le trajet du sang désoxygéné partant du ventricule droit vers les poumons.', sol: 'C’est la petite circulation (pulmonaire) : ventricule droit → artère pulmonaire → poumons (hématose/oxygénation) → veines pulmonaires → oreillette gauche.' }
+    ],
+    essays: [
+      { q: 'Quelle est la différence entre une artère et une veine ?', qAr: 'ما الفرق بين الشريان والوريد؟', sol: 'L’artère transporte le sang du cœur vers la périphérie (paroi épaisse et élastique) ; la veine ramène le sang vers le cœur (paroi plus mince avec valvules).' },
+      { q: 'Décrivez le trajet du sang dans la petite circulation (pulmonaire).', qAr: 'صف مسار الدم في الدورة الدموية الصغرى (الرئوية).', sol: 'Ventricule droit → artère pulmonaire → poumons (hématose/oxygénation) → veines pulmonaires → oreillette gauche.' },
+      { q: 'Classez les articulations selon leur degré de mobilité avec un exemple pour chacune.', qAr: 'صنّف المفاصل حسب درجة حركتها مع مثال لكل نوع.', sol: '1) Synarthrose (immobile : crâne). 2) Amphiarthrose (semi-mobile : vertèbres). 3) Diarthrose (mobile synoviale : genou).' }
+    ],
+    cards: [
+      { f: 'Petite circulation', fs: '(الدورة الرئوية)', b: 'Cœur droit → Poumons → Cœur gauche.', bs: 'القلب الأيمن ← الرئتان ← القلب الأيسر.' },
+      { f: 'Grande circulation', fs: '(الدورة الجهازية)', b: 'Cœur gauche → Organes → Cœur droit.', bs: 'القلب الأيسر ← الأعضاء ← القلب الأيمن.' },
+      { f: '4 cavités cardiaques', fs: '(تجاويف القلب الأربعة)', b: '2 oreillettes (droite/gauche) + 2 ventricules (droit/gauche).', bs: 'أذينان (أيمن/أيسر) + بطينان (أيمن/أيسر).' },
+      { f: 'Artères', fs: '(الشرايين)', b: 'Transportent le sang du cœur vers les organes.', bs: 'تنقل الدم من القلب نحو الأعضاء.' },
+      { f: 'Veines', fs: '(الأوردة)', b: 'Ramènent le sang des organes vers le cœur (valvules).', bs: 'تعيد الدم من الأعضاء نحو القلب (بها صمامات).' },
+      { f: 'Diarthrose', fs: '(مفصل زلالي متحرك)', b: 'Articulation très mobile avec liquide synovial.', bs: 'مفصل واسع الحركة يحتوي على سائل زلالي.' },
+      { f: 'Amphiarthrose', fs: '(مفصل نصف متحرك)', b: 'Articulation semi-mobile (ex: vertèbres).', bs: 'مفصل نصف متحرك (مثال: الفقرات).' },
+      { f: 'Synarthrose', fs: '(مفصل غير متحرك)', b: 'Articulation immobile (ex: os du crâne).', bs: 'مفصل غير متحرك (مثال: عظام الجمجمة).' },
+      { f: 'Cartilage hyalin', fs: '(الغضروف الزجاجي)', b: 'Recouvre les surfaces articulaires et réduit les frottements.', bs: 'يغطي السطوح المفصلية ويقلل الاحتكاك.' },
+      { f: 'Liquide synovial', fs: '(السائل الزلالي)', b: 'Lubrifie et nourrit le cartilage articulaire.', bs: 'يزيّت ويغذي الغضروف المفصلي.' }
+    ],
+    summary: [
+      { k: 'Système cardiovasculaire', v: 'Cœur (4 cavités : 2 oreillettes, 2 ventricules) + Artères (quittent le cœur) + Veines (reviennent au cœur) + Capillaires.', vAr: 'الجهاز القلبي الوعائي: قلب (4 تجاويف) + شرايين (تخرج من القلب) + أوردة (ترجع للقلب) + شعيرات.' },
+      { k: 'Petite circulation (pulmonaire)', v: 'Ventricule droit → artère pulmonaire → poumons (hématose/oxygénation) → veines pulmonaires → oreillette gauche.', vAr: 'الدورة الصغرى: البطين الأيمن ← الشريان الرئوي ← الرئتان ← الأوردة الرئوية ← الأذين الأيسر.' },
+      { k: 'Grande circulation (systémique)', v: 'Ventricule gauche → aorte → organes → veines caves → oreillette droite.', vAr: 'الدورة الكبرى: البطين الأيسر ← الأبهر ← الأعضاء ← الأوردة الجوفاء ← الأذين الأيمن.' },
+      { k: 'Classification des articulations', v: 'Synarthrose (immobile : crâne) • Amphiarthrose (semi-mobile : vertèbres) • Diarthrose (mobile synoviale : genou).', vAr: 'أنواع المفاصل: ثابت (الجمجمة) • نصف متحرك (الفقرات) • متحرك زلالي (الركبة).' }
+    ]
+  }
+];
+
+// ================= RENDER & NAVIGATION =================
+function applyUiTexts() {
+  const t = UI[uiLang];
+  document.documentElement.lang = uiLang;
+  document.documentElement.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('ui-site-title').textContent = t.siteTitle;
+  document.getElementById('ui-site-sub').textContent = t.siteSub;
+  document.getElementById('ui-hero-title').textContent = t.heroTitle;
+  document.getElementById('ui-hero-desc').textContent = t.heroDesc;
+  document.getElementById('ui-st-sub').textContent = t.stSub;
+  document.getElementById('ui-st-best').textContent = t.stBest;
+  document.getElementById('ui-st-cases').textContent = t.stCases;
+  document.getElementById('ui-back').textContent = t.back;
+  document.getElementById('tab-qcm').textContent = t.tQcm;
+  document.getElementById('tab-cases').textContent = t.tCases;
+  document.getElementById('tab-essays').textContent = t.tEssays;
+  document.getElementById('tab-cards').textContent = t.tCards;
+  document.getElementById('tab-summary').textContent = t.tSummary;
+  document.getElementById('btn-tr-global').textContent = showTranslation ? t.trOn : t.trOff;
+  document.getElementById('btn-tr-global').classList.toggle('active', showTranslation);
+  document.getElementById('btn-dark').textContent = document.body.classList.contains('dark') ? t.light : t.dark;
+  document.getElementById('btn-account').textContent = account.name ? `👤 ${account.name}` : (uiLang === 'ar' ? '👤 حسابي' : '👤 Mon compte');
+  document.getElementById('ui-footer').textContent = t.footer;
+  renderStats();
+}
+
+function renderStats() {
+  const vals = Object.values(stats.best || {});
+  const max = vals.length ? Math.max(...vals) : null;
+  document.getElementById('st-best').textContent = max !== null ? `${max}/20` : '--/20';
+  document.getElementById('st-cases').textContent = stats.casesSolved || 0;
+}
+
+function renderHome() {
+  const grid = document.getElementById('subjects-grid');
+  grid.innerHTML = SUBJECTS.map(s => `
+    <div class="subject-card" style="--card-accent:${s.accent}" onclick="openSubject('${s.id}')">
+      <div class="subject-head">
+        <div class="subject-icon">${s.icon}</div>
+        <span class="lang-tag">${s.langBadge}</span>
+      </div>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+      <div class="subject-meta">
+        <span>${s.qcm.length} QCM • ${s.cases.length} مسائل • ${s.cards.length} بطاقات</span>
+        <strong style="color:${s.accent}">${stats.best[s.id] !== undefined ? stats.best[s.id]+'/20' : 'ابدأ ←'}</strong>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openSubject(id) {
+  currentSubject = SUBJECTS.find(s => s.id === id);
+  document.documentElement.style.setProperty('--accent', currentSubject.accent);
+  document.getElementById('view-home').classList.add('hidden');
+  document.getElementById('view-subject').classList.remove('hidden');
+  document.getElementById('sub-title').textContent = `${currentSubject.icon} ${currentSubject.title}`;
+  document.getElementById('sub-desc').textContent = currentSubject.desc;
+  stopTimer(true);
+  currentCaseIdx = 0;
+  currentEssayIdx = 0;
+  switchTab('qcm');
+}
+
+function goHome() {
+  stopTimer(true);
+  document.getElementById('view-subject').classList.add('hidden');
+  document.getElementById('view-home').classList.remove('hidden');
+  document.documentElement.style.setProperty('--accent', '#6d28d9');
+  renderHome();
+  renderStats();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['qcm','cases','essays','cards','summary'].forEach(t => {
+    document.getElementById('tab-content-' + t).classList.toggle('hidden', t !== tab);
+  });
+  if (tab === 'qcm') renderQcm(false);
+  if (tab === 'cases') renderCase();
+  if (tab === 'essays') renderEssay();
+  if (tab === 'cards') renderCards();
+  if (tab === 'summary') renderSummary();
+}
+
+// ================= QCM (Auto Grading /20 + Optional Manual Timer) =================
+let activeQcmList = [];
+function renderQcm(onlyMistakes) {
+  const el = document.getElementById('tab-content-qcm');
+  const mList = mistakes[currentSubject.id] || [];
+  activeQcmList = onlyMistakes ? currentSubject.qcm.filter((_, i) => mList.includes(i)) : currentSubject.qcm;
+  if (!activeQcmList.length) {
+    el.innerHTML = `<div class="card"><p>لا توجد أخطاء مسجلة حالياً في هذه المادة! عمل رائع 👏</p><button class="btn" onclick="renderQcm(false)">عرض كل الأسئلة</button></div>`;
+    return;
+  }
+  const isFr = currentSubject.lang === 'fr';
+  el.innerHTML = `
+    <div class="card">
+      <div class="toolbar">
+        <div class="timer-box">
+          <span>⏱️ <span id="timer-display">${formatTime(timerSeconds)}</span></span>
+          <button class="btn small" onclick="toggleTimer()" id="btn-timer-toggle">${timerRunning ? 'إيقاف ⏸️' : 'تشغيل ▶️'}</button>
+          <button class="btn small secondary" onclick="resetTimer()">🔄</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn small secondary" onclick="renderQcm(true)">مراجعة أخطائي (${mList.length})</button>
+          <button class="btn small secondary" onclick="renderQcm(false)">الكل (${currentSubject.qcm.length})</button>
+        </div>
+      </div>
+      <div class="gen-bar">
+        <strong>🎲 إنشاء اختبار جديد:</strong>
+        <select id="gen-count">
+          <option value="all">كل الأسئلة (${currentSubject.qcm.length})</option>
+          <option value="5">5 أسئلة عشوائية</option>
+          <option value="10">10 أسئلة عشوائية</option>
+          <option value="15">15 سؤالاً عشوائياً</option>
+        </select>
+        <button class="btn small" onclick="generateCustomExam()">✨ توليد اختبار الآن</button>
+      </div>
+      <div id="qcm-result"></div>
+      <form id="qcm-form" onsubmit="event.preventDefault(); gradeQcm();">
+        ${activeQcmList.map((q, qi) => `
+          <div class="q-block" id="qb-${qi}" dir="${isFr ? 'ltr' : 'rtl'}">
+            <div class="q-title">${qi + 1}. ${q.q}</div>
+            ${(showTranslation && q.qTr) ? `<div class="tr-box" dir="rtl">🇸🇦 ${q.qTr}</div>` : ''}
+            ${q.opts.map((opt, oi) => `
+              <label class="opt-label" id="opt-${qi}-${oi}">
+                <input type="radio" name="q${qi}" value="${oi}" />
+                <span>${opt}${(showTranslation && q.optsTr && q.optsTr[oi]) ? `<span class="opt-tr" dir="rtl">← ${q.optsTr[oi]}</span>` : ''}</span>
+              </label>
+            `).join('')}
+            <div class="explain-box hidden" id="exp-${qi}" dir="rtl"></div>
+          </div>
+        `).join('')}
+        <button class="btn" type="submit" style="width:100%;padding:12px;">✅ تصحيح الاختبار وحساب العلامة من /20</button>
+      </form>
+    </div>
+  `;
+}
+
+function gradeQcm() {
+  stopTimer(false);
+  let correct = 0;
+  const newMistakes = [];
+  activeQcmList.forEach((q, qi) => {
+    const chosen = document.querySelector(`input[name="q${qi}"]:checked`);
+    const chosenVal = chosen ? parseInt(chosen.value, 10) : -1;
+    q.opts.forEach((_, oi) => {
+      const lbl = document.getElementById(`opt-${qi}-${oi}`);
+      lbl.classList.remove('correct', 'wrong');
+      if (oi === q.a) lbl.classList.add('correct');
+      else if (oi === chosenVal) lbl.classList.add('wrong');
+    });
+    const exp = document.getElementById(`exp-${qi}`);
+    exp.classList.remove('hidden');
+    exp.innerHTML = `<strong>${chosenVal === q.a ? '✅ إجابة صحيحة' : '❌ إجابة غير صحيحة'} — الشرح:</strong> ${q.exp}`;
+    if (chosenVal === q.a) correct++;
+    else {
+      const origIdx = currentSubject.qcm.indexOf(q);
+      if (origIdx !== -1) newMistakes.push(origIdx);
+    }
+  });
+  mistakes[currentSubject.id] = newMistakes;
+  localStorage.setItem('pm_mistakes', JSON.stringify(mistakes));
+
+  const score20 = Math.round((correct / activeQcmList.length) * 20 * 10) / 10;
+  const prev = stats.best[currentSubject.id];
+  if (prev === undefined || score20 > prev) {
+    stats.best[currentSubject.id] = score20;
+    localStorage.setItem('pm_stats', JSON.stringify(stats));
+    renderStats();
+  }
+  const grade = score20 >= 16 ? 'ممتاز 🌟' : score20 >= 14 ? 'جيد جداً 👏' : score20 >= 12 ? 'جيد 👍' : score20 >= 10 ? 'مقبول' : 'يحتاج مراجعة 📖';
+  document.getElementById('qcm-result').innerHTML = `
+    <div class="score-banner">
+      <div>${account.name ? `النتيجة للطالب(ة): <strong>${account.name}</strong>` : 'نتيجتك النهائية'}</div>
+      <div class="big-score">${score20} / 20</div>
+      <div>${correct} من ${activeQcmList.length} إجابة صحيحة • التقدير: <strong>${grade}</strong></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+        <button class="pill-btn" onclick="openCert(${score20}, '${grade}')">🏆 الحصول على شهادتي الكيوت</button>
+        <button class="pill-btn" onclick="shareResult(${score20})">📋 نسخ النتيجة</button>
+      </div>
+    </div>
+  `;
+  window.scrollTo({ top: 180, behavior: 'smooth' });
+}
+
+function shareResult(score) {
+  const txt = `تحصلت على ${score}/20 في مادة ${currentSubject.title} على منصة الشبه طبي الشاملة (إعداد: بضليس عائشة) 💜`;
+  navigator.clipboard?.writeText(txt);
+  alert('تم نسخ النتيجة! يمكنك لصقها ومشاركتها الآن.');
+}
+
+// ================= MANUAL TIMER (Never auto-starts) =================
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+function toggleTimer() {
+  if (timerRunning) { stopTimer(false); }
+  else {
+    timerRunning = true;
+    const btn = document.getElementById('btn-timer-toggle');
+    if (btn) btn.textContent = 'إيقاف ⏸️';
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        const d = document.getElementById('timer-display');
+        if (d) d.textContent = formatTime(timerSeconds);
+      } else { stopTimer(false); }
+    }, 1000);
+  }
+}
+function stopTimer(reset) {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  if (reset) timerSeconds = 35 * 60;
+  const btn = document.getElementById('btn-timer-toggle');
+  if (btn) btn.textContent = 'تشغيل ▶️';
+  const d = document.getElementById('timer-display');
+  if (d) d.textContent = formatTime(timerSeconds);
+}
+function resetTimer() { stopTimer(true); }
+
+// ================= CASES & ESSAYS (Locked until attempt) =================
+function renderCase() {
+  const list = currentSubject.cases;
+  const c = list[currentCaseIdx];
+  const isFr = currentSubject.lang === 'fr';
+  let solHtml = c.sol.replace(/\n/g,'<br/>');
+  if (isFr && !showTranslation) {
+    solHtml = solHtml.split(/<br\/?>(?:\s*<br\/?>(?:\s*الترجمة:)|\s*الترجمة:)/)[0];
+  }
+  document.getElementById('tab-content-cases').innerHTML = `
+    <div class="card">
+      <div class="toolbar">
+        <strong>${c.title} (${currentCaseIdx + 1}/${list.length})</strong>
+        <button class="btn small secondary" onclick="nextCase()">مسألة أخرى 🎲</button>
+      </div>
+      <p style="margin-bottom:10px;" dir="${isFr ? 'ltr' : 'rtl'}">${c.text}</p>
+      ${(isFr && showTranslation && c.textAr) ? `<div class="tr-box" dir="rtl">🇸🇦 ${c.textAr}</div>` : ''}
+      <textarea id="case-input" placeholder="كتابة المحاولة أولاً هنا (8 أحرف على الأقل) لفتح الحل النموذجي..."></textarea>
+      <button class="btn" onclick="unlockCase()">تأكيد محاولتي وفتح الحل 🔓</button>
+      <div id="case-sol" class="solution-box hidden" dir="${isFr ? 'ltr' : 'rtl'}"><strong>${isFr ? 'Correction type :' : 'الحل النموذجي:'}</strong><br/>${solHtml}</div>
+    </div>
+  `;
+}
+function unlockCase() {
+  const val = document.getElementById('case-input').value.trim();
+  if (val.length < 8) { alert('يرجى كتابة محاولة أولاً (8 أحرف على الأقل) قبل فتح الحل.'); return; }
+  document.getElementById('case-sol').classList.remove('hidden');
+  stats.casesSolved = (stats.casesSolved || 0) + 1;
+  localStorage.setItem('pm_stats', JSON.stringify(stats));
+  renderStats();
+}
+function nextCase() { currentCaseIdx = (currentCaseIdx + 1) % currentSubject.cases.length; renderCase(); }
+
+function renderEssay() {
+  const list = currentSubject.essays;
+  const e = list[currentEssayIdx];
+  const isFr = currentSubject.lang === 'fr';
+  document.getElementById('tab-content-essays').innerHTML = `
+    <div class="card">
+      <div class="toolbar">
+        <strong>سؤال (${currentEssayIdx + 1}/${list.length})</strong>
+        <button class="btn small secondary" onclick="nextEssay()">سؤال آخر 🎲</button>
+      </div>
+      <p style="font-weight:800;margin-bottom:8px;" dir="${isFr ? 'ltr' : 'rtl'}">${e.q.replace(/\n/g,'<br/>')}</p>
+      ${(showTranslation && e.qAr) ? `<div class="tr-box" dir="rtl">🇸🇦 ${e.qAr}</div>` : ''}
+      <textarea id="essay-input" placeholder="كتابة المحاولة أولاً هنا لفتح الإجابة النموذجية والتصحيح..."></textarea>
+      <button class="btn" onclick="unlockEssay()">تأكيد المحاولة وتصحيح الإجابة ✅</button>
+      <div id="essay-eval" class="explain-box hidden" dir="rtl" style="margin-top:12px;"></div>
+      <div id="essay-sol" class="solution-box hidden" dir="${isFr ? 'ltr' : 'rtl'}"><strong>${isFr ? 'Réponse type :' : 'الإجابة النموذجية:'}</strong><br/>${e.sol}</div>
+    </div>
+  `;
+}
+function unlockEssay() {
+  const val = document.getElementById('essay-input').value.trim();
+  if (val.length < 5) { alert('كتابة محاولة قصيرة أولاً مطلوبة!'); return; }
+  const e = currentSubject.essays[currentEssayIdx];
+  const words = val.toLowerCase().split(/[\s,.;:()«»"']+/).filter(w => w.length >= 3);
+  const solWords = e.sol.toLowerCase().split(/[\s,.;:()«»"']+/).filter(w => w.length >= 3);
+  const matched = [...new Set(words.filter(w => solWords.includes(w)))];
+  const evalEl = document.getElementById('essay-eval');
+  if (evalEl) {
+    evalEl.classList.remove('hidden');
+    evalEl.innerHTML = matched.length > 0
+      ? `<strong>📊 تقييم سريع لمحاولتك:</strong> أحسنت! ذكرت كلمات مفتاحية صحيحة: <b>${matched.slice(0, 6).join('، ')}</b>.`
+      : `<strong>📊 تقييم سريع لمحاولتك:</strong> محاولة جيدة للبدء، قارن إجابتك مع الكلمات المفتاحية في الحل النموذجي أدناه.`;
+  }
+  document.getElementById('essay-sol').classList.remove('hidden');
+}
+function nextEssay() { currentEssayIdx = (currentEssayIdx + 1) % currentSubject.essays.length; renderEssay(); }
+
+// ================= FLASHCARDS (Single-Card Deck like Droit Site) =================
+let fcIdx = 0;
+let fcOrder = [];
+function renderCards() {
+  if (!fcOrder.length || fcOrder.length !== currentSubject.cards.length) {
+    fcOrder = currentSubject.cards.map((_, i) => i);
+    fcIdx = 0;
+  }
+  const c = currentSubject.cards[fcOrder[fcIdx]];
+  document.getElementById('tab-content-cards').innerHTML = `
+    <div class="card">
+      <div style="text-align:center;margin-bottom:14px;">
+        <h3 style="color:var(--accent);margin-bottom:4px;">🗂️ بطاقات المراجعة السريعة (Flashcards)</h3>
+        <p style="color:var(--text-muted);font-size:.88rem;">اضغط على البطاقة لتقلبها وتراجع التعريف، الفرق، أو القاعدة المهمة ✨</p>
+      </div>
+      <div class="fc-stage">
+        <div class="fc-meta">
+          <span class="lang-tag">${currentSubject.title}</span>
+          <span>البطاقة ${fcIdx + 1} من ${fcOrder.length}</span>
+        </div>
+        <div class="fc-big" id="fc-big" onclick="flipBigCard()">
+          <div class="fc-big-inner">
+            <div class="fc-big-face fc-big-front">
+              <span class="fc-pill">السؤال / المفهوم</span>
+              <h3>${c.f}</h3>
+              ${c.fs ? `<small>${c.fs}</small>` : ''}
+              <small style="margin-top:16px;opacity:.75;">👆 اضغط على البطاقة لعرض الإجابة</small>
+            </div>
+            <div class="fc-big-face fc-big-back">
+              <div dir="${currentSubject.lang === 'fr' ? 'ltr' : 'rtl'}">${c.b}</div>
+              ${(showTranslation && c.bs) ? `<small dir="rtl">${c.bs}</small>` : (!currentSubject.lang || currentSubject.lang === 'ar' ? (c.bs ? `<small dir="rtl">${c.bs}</small>` : '') : '')}
+            </div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button class="btn secondary" onclick="prevCard()">→ السابقة</button>
+          <button class="btn small secondary" onclick="shuffleCards()">🎲 خلط</button>
+          <button class="btn" onclick="nextCard()">التالية ←</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function flipBigCard() {
+  const el = document.getElementById('fc-big');
+  if (el) el.classList.toggle('flipped');
+  addXP(2);
+}
+function nextCard() { fcIdx = (fcIdx + 1) % fcOrder.length; renderCards(); }
+function prevCard() { fcIdx = (fcIdx - 1 + fcOrder.length) % fcOrder.length; renderCards(); }
+function shuffleCards() { fcOrder.sort(() => Math.random() - 0.5); fcIdx = 0; renderCards(); }
+
+// ================= SUMMARY & SEARCH =================
+function renderSummary() {
+  const isFr = currentSubject.lang === 'fr';
+  const dir = isFr ? 'ltr' : 'rtl';
+  const th1 = isFr ? 'Concept / Axe' : 'المفهوم / المحور';
+  const th2 = isFr ? 'Résumé détaillé' : 'الشرح الشامل والمركز';
+  document.getElementById('tab-content-summary').innerHTML = `
+    <div class="card">
+      <div class="cheer-banner">
+        <span id="cheer-msg">✨ نفس عميق، المراجعة الهادئة تثبت المعلومات أكثر!</span>
+        <button class="btn small" onclick="openExamPaper()">🖨️ ورقة امتحان جاهزة للطباعة</button>
+      </div>
+      <input class="search-input" placeholder="🔍 ${isFr ? 'Rechercher dans le résumé...' : 'ابحث في الملخص الشامل...'}" oninput="filterSummary(this.value)" />
+      <table class="gloss-table" id="sum-table" dir="${dir}">
+        <thead><tr><th style="text-align:${isFr ? 'left' : 'right'}">${th1}</th><th style="text-align:${isFr ? 'left' : 'right'}">${th2}</th></tr></thead>
+        <tbody>
+          ${currentSubject.summary.map(r => `
+            <tr>
+              <td style="text-align:${isFr ? 'left' : 'right'}"><strong>${r.k}</strong></td>
+              <td style="text-align:${isFr ? 'left' : 'right'}">
+                <div>${r.v}</div>
+                ${(showTranslation && r.vAr) ? `<div style="color:var(--text-muted);font-size:.84rem;margin-top:4px;" dir="rtl">🇸🇦 ${r.vAr}</div>` : ''}
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  const msgs = [
+    '✨ نفس عميق — التقدم ممتاز اليوم!',
+    '💧 تذكير لطيف: رشفة ماء واستراحة قصيرة للتركيز!',
+    '🌟 كل معلومة تترسخ الآن هي خطوة نحو التفوق!',
+    '💜 تركيز 10/10 — استمرار رائع بهذا النسق!'
+  ];
+  document.getElementById('cheer-msg').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+}
+function filterSummary(q) {
+  const s = q.toLowerCase();
+  document.querySelectorAll('#sum-table tbody tr').forEach(tr => {
+    tr.style.display = tr.innerText.toLowerCase().includes(s) ? '' : 'none';
+  });
+}
+
+// ================= CONTROLS (Lang, Translation, Dark, Account) =================
+function toggleUiLang() { uiLang = uiLang === 'ar' ? 'fr' : 'ar'; applyUiTexts(); }
+function toggleGlobalTranslation() {
+  showTranslation = !showTranslation;
+  applyUiTexts();
+  if (currentSubject && currentTab === 'qcm') renderQcm(false);
+  if (currentSubject && currentTab === 'summary') renderSummary();
+  if (currentSubject && currentTab === 'cases') renderCase();
+  if (currentSubject && currentTab === 'essays') renderEssay();
+  if (currentSubject && currentTab === 'cards') renderCards();
+}
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  applyUiTexts();
+}
+function openAccountModal() {
+  document.getElementById('acc-name').value = account.name;
+  document.getElementById('acc-group').value = account.group;
+  document.getElementById('account-modal').classList.remove('hidden');
+}
+function closeAccountModal() { document.getElementById('account-modal').classList.add('hidden'); }
+function saveAccount() {
+  account = { name: document.getElementById('acc-name').value.trim(), group: document.getElementById('acc-group').value.trim() };
+  localStorage.setItem('pm_account', JSON.stringify(account));
+  closeAccountModal();
+  applyUiTexts();
+}
+
+// ================= CALM LO-FI AMBIENT AUDIO (Web Audio API, no external files) =================
+let audioCtx = null, isPlayingMusic = false, musicTimer = null;
+function toggleMusic() {
+  const btn = document.getElementById('btn-music');
+  if (isPlayingMusic) {
+    clearInterval(musicTimer);
+    if (audioCtx) audioCtx.close();
+    audioCtx = null; isPlayingMusic = false;
+    btn.textContent = '🎧 موسيقى هادئة: إيقاف';
+    btn.classList.remove('active');
+    return;
+  }
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = [261.63, 293.66, 329.63, 392.00, 440.00]; // Calm pentatonic
+  const playChord = () => {
+    if (!audioCtx) return;
+    const freq = notes[Math.floor(Math.random() * notes.length)];
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.8);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 3.2);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 3.3);
+  };
+  playChord();
+  musicTimer = setInterval(playChord, 2600);
+  isPlayingMusic = true;
+  btn.textContent = '🎧 موسيقى هادئة: تعمل';
+  btn.classList.add('active');
+}
+
+
+function generateCustomExam() {
+  const sel = document.getElementById('gen-count').value;
+  let pool = [...currentSubject.qcm].sort(() => Math.random() - 0.5);
+  if (sel !== 'all') pool = pool.slice(0, Math.min(parseInt(sel, 10), pool.length));
+  activeQcmList = pool;
+  const isFr = currentSubject.lang === 'fr';
+  document.getElementById('qcm-result').innerHTML = '';
+  document.getElementById('qcm-form').innerHTML = `
+    ${activeQcmList.map((q, qi) => `
+      <div class="q-block" id="qb-${qi}" dir="${isFr ? 'ltr' : 'rtl'}">
+        <div class="q-title">${qi + 1}. ${q.q}</div>
+        ${(showTranslation && q.qTr) ? `<div class="tr-box" dir="rtl">🇸🇦 ${q.qTr}</div>` : ''}
+        ${q.opts.map((opt, oi) => `
+          <label class="opt-label" id="opt-${qi}-${oi}">
+            <input type="radio" name="q${qi}" value="${oi}" />
+            <span>${opt}${(showTranslation && q.optsTr && q.optsTr[oi]) ? `<span class="opt-tr" dir="rtl">← ${q.optsTr[oi]}</span>` : ''}</span>
+          </label>
+        `).join('')}
+        <div class="explain-box hidden" id="exp-${qi}" dir="rtl"></div>
+      </div>
+    `).join('')}
+    <button class="btn" type="submit" style="width:100%;padding:12px;">✅ تصحيح الاختبار وحساب العلامة من /20</button>
+  `;
+  resetTimer();
+}
+
+function openCert(score, grade) {
+  document.getElementById('cert-student-name').textContent = account.name || 'طالب(ة) متميز(ة)';
+  document.getElementById('cert-subject-name').textContent = currentSubject.title;
+  document.getElementById('cert-score-badge').textContent = `${score} / 20`;
+  document.getElementById('cert-grade-text').textContent = `التقدير: ${grade}`;
+  document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-DZ');
+  document.getElementById('cert-modal').classList.remove('hidden');
+}
+function closeCert() {
+  document.getElementById('cert-modal').classList.add('hidden');
+}
+
+
+// ================= WHIMSY XP & CONFETTI =================
+let xp = parseInt(localStorage.getItem('pm_xp') || '0', 10);
+function updateXpUi() {
+  const el = document.getElementById('xp-badge');
+  if (el) el.textContent = `✨ ${xp} XP`;
+}
+function addXP(amount) {
+  xp += amount;
+  localStorage.setItem('pm_xp', String(xp));
+  updateXpUi();
+}
+function fireConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#7c3aed', '#ec4899', '#38bdf8', '#fbbf24', '#34d399'];
+  const pieces = Array.from({length: 80}, () => ({
+    x: Math.random() * canvas.width, y: -20,
+    w: 8 + Math.random() * 6, h: 8 + Math.random() * 6,
+    c: colors[Math.floor(Math.random() * colors.length)],
+    vy: 2 + Math.random() * 4, vx: (Math.random() - 0.5) * 3, rot: Math.random() * 360
+  }));
+  let frame = 0;
+  const anim = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.vy; p.x += p.vx; p.rot += 4;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frame < 130) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  anim();
+}
+
+// ================= PRINTABLE EXAM PAPER =================
+function openExamPaper() {
+  const qSample = currentSubject.qcm.slice(0, 5);
+  const cSample = currentSubject.cases[0];
+  const eSample = currentSubject.essays[0];
+  const paper = document.getElementById('exam-paper-content');
+  paper.innerHTML = `
+    <div class="exam-header">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><strong>الجمهورية الجزائرية الديمقراطية الشعبية</strong><br/>معهد التكوين شبه الطبي</div>
+        <div style="text-align:left;"><strong>ورقة امتحان نموذجية</strong><br/>المادة: ${currentSubject.title}</div>
+      </div>
+      <div class="exam-grid">
+        <div>الاسم واللقب: <strong>${account.name || '______________________'}</strong></div>
+        <div>الفوج: <strong>${account.group || '________________'}</strong></div>
+        <div>التاريخ: <strong>${new Date().toLocaleDateString('ar-DZ')}</strong></div>
+        <div>المدة المقترحة: <strong>45 دقيقة</strong></div>
+      </div>
+    </div>
+    <h3>الجزء الأول: أسئلة الاختيار من متعدد (QCM)</h3>
+    ${qSample.map((q, i) => `
+      <div class="exam-q">
+        <strong>${i + 1}. ${q.q}</strong>
+        <ul style="margin:6px 18px 0;">${q.opts.map(o => `<li>☐ ${o}</li>`).join('')}</ul>
+      </div>
+    `).join('')}
+    ${cSample ? `<h3 style="margin-top:16px;">الجزء الثاني: حالة تطبيقية</h3><div class="exam-q"><strong>${cSample.title}</strong><p>${cSample.text}</p><div style="height:70px;border:1px solid #bbb;border-radius:8px;margin-top:8px;"></div></div>` : ''}
+    ${eSample ? `<h3 style="margin-top:16px;">الجزء الثالث: سؤال مقالي</h3><div class="exam-q"><p><strong>${eSample.q.replace(/\n/g,'<br/>')}</strong></p><div style="height:60px;border:1px solid #bbb;border-radius:8px;margin-top:8px;"></div></div>` : ''}
+    <div class="no-print" style="display:flex;gap:10px;justify-content:center;margin-top:20px;">
+      <button class="btn" onclick="window.print()">🖨️ طباعة / حفظ كـ PDF</button>
+      <button class="btn secondary" onclick="document.getElementById('exam-modal').classList.add('hidden')">إغلاق</button>
+    </div>
+  `;
+  document.getElementById('exam-modal').classList.remove('hidden');
+}
+
+
+// ================= MASSIVE 60+ BANK EXPANDER (Every subject, every type >= 60) =================
+const EXTRA_BANKS = {
+  law: {
+    terms: [
+      ['الدستور', 'أسمى قانون في الدولة يحدد نظام الحكم والحقوق والحريات الأساسية'],
+      ['القانون العضوي', 'قانون يصدره البرلمان بأغلبية موصوفة لتنظيم المجالات الدستورية الكبرى'],
+      ['الأمر الرئاسي', 'نص تشريعي يصدره رئيس الجمهورية في حالات الضرورة أو غياب البرلمان'],
+      ['العرف', 'سلوك متكرر ومستقر يشعر الأفراد بإلزاميته القانونية'],
+      ['القاعدة الآمرة', 'قاعدة لا يجوز للأفراد الاتفاق على مخالفتها لتعلقها بالنظام العام'],
+      ['القاعدة المكملة', 'قاعدة يجوز للأفراد الاتفاق على خلافها في عقودهم الخاصة'],
+      ['الشخصية المعنوية', 'أهلية اكتساب الحقوق وتحمل الالتزامات لغير الأشخاص الطبيعيين كالمستشفى'],
+      ['الأهلية القانونية', 'صلاحية الشخص لاكتساب الحقوق ومباشرة التصرفات القانونية'],
+      ['الانتداب', 'وضعية عمل مؤقت في مؤسسة أخرى مع الاحتفاظ بالأقدمية والتقاعد'],
+      ['الاستيداع', 'توقيف مؤقت لعلاقة العمل بطلب الموظف دون راتب ودون أقدمية'],
+      ['فترة التربص', 'سنة كاملة يخضع لها الموظف الجديد قبل الترسيم أو التمديد أو التسريح'],
+      ['الترسيم', 'تثبيت الموظف المتربص بصفة دائمة بعد استيفاء شروط الكفاءة'],
+      ['المسؤولية الجزائية', 'مسؤولية شخصية ناتجة عن ارتكاب جريمة أو مخالفة يعاقب عليها قانون العقوبات'],
+      ['المسؤولية المدنية', 'التزام بجبر الضرر الذي أصاب المريض عبر التعويض المالي'],
+      ['المسؤولية التأديبية', 'جزاء إداري بسبب مخالفة النظام الداخلي للمؤسسة أو واجبات المهنة'],
+      ['مبدأ شخصية العقوبة', 'لا يُعاقب جزائياً إلا من ارتكب الفعل ولا تتحمل الإدارة العقوبة عنه'],
+      ['دعوى الإلغاء', 'طعن قضائي أمام القضاء الإداري لإلغاء قرار إداري غير مشروع'],
+      ['القسم الاجتماعي', 'الجهة القضائية المختصة بالنزاعات الفردية في قانون العمل 90-11'],
+      ['محضر عدم المصالحة', 'وثيقة تصدر عن مفتشية العمل تفتح للعامل باب التقاضي'],
+      ['السر المهني', 'التزام قانوني وأخلاقي بعدم إفشاء معلومات المريض إلا بنص قانوني']
+    ]
+  },
+  psy: {
+    terms: [
+      ['الأنثروبولوجيا الفيزيائية', 'دراسة التطور البيولوجي والجسدي للإنسان'],
+      ['الأنثروبولوجيا الثقافية', 'دراسة العادات والتقاليد والرموز وأنظمة القيم في المجتمعات'],
+      ['الإثنوغرافيا', 'الدراسة الوصفية الدقيقة لمجتمع أو ثقافة واحدة'],
+      ['الإثنولوجيا', 'الدراسة التحليلية والمقارنة بين عدة مجتمعات'],
+      ['النمو الكمي', 'الزيادة القابلة للقياس كالطول والوزن والحجم'],
+      ['النمو الكيفي', 'التطور في الوظائف والقدرات والمهارات العقلية والحركية'],
+      ['مبدأ الفروق الفردية', 'اختلاف وتيرة النمو والخصائص بين فرد وآخر'],
+      ['النمو من العام إلى الخاص', 'السيطرة على العضلات الكبيرة قبل الحركات الدقيقة'],
+      ['المرحلة الفمية', 'من الولادة إلى سنة واحدة؛ يتركز الإشباع في الفم'],
+      ['المرحلة الشرجية', 'من 1 إلى 3 سنوات؛ بداية التحكم والوعي بالذات'],
+      ['المرحلة القضيبية', 'من 3 إلى 5 سنوات؛ الصراع الأوديبي وحب الاستطلاع'],
+      ['مرحلة الكمون', 'من 6 إلى 12 سنة؛ تطور المهارات الاجتماعية والمدرسية'],
+      ['المرحلة التناسلية', 'مرحلة البلوغ والنضج النفسي وبناء العلاقات المتوازنة'],
+      ['الهو (Ça)', 'الجانب الغريزي اللاواعي الذي يسعى للإشباع الفوري'],
+      ['الأنا (Moi)', 'الجانب الواعي الذي يوازن بين الرغبات والواقع'],
+      ['الأنا الأعلى (Surmoi)', 'الضمير الأخلاقي والقيم المكتسبة من المجتمع والأسرة'],
+      ['آليات الدفاع النفسي', 'وسائل لاواعية يستخدمها الأنا لتخفيف القلق والتوتر'],
+      ['الكبت', 'إبعاد الأفكار أو الرغبات المؤلمة إلى اللاشعور'],
+      ['الملاحظة العلمية', 'أداة منهجية لرصد السلوك وتفسيره بموضوعية'],
+      ['التعاطف المهني', 'فهم مشاعر المريض واحتواؤها دون فقدان الموضوعية']
+    ]
+  },
+  pharma: {
+    terms: [
+      ['DCI', 'Nom commun international attribué par l’OMS au principe actif.', 'الاسم الدولي المشترك للمادة الفعالة الصادر عن منظمة الصحة العالمية.'],
+      ['Biodisponibilité', 'Fraction du médicament qui atteint la circulation sanguine.', 'نسبة الدواء التي تصل فعلياً إلى الدورة الدموية العامة.'],
+      ['Pharmacocinétique', 'Étude du devenir du médicament dans l’organisme (ADME).', 'دراسة تأثير الجسم على الدواء عبر مراحل ADME.'],
+      ['Pharmacodynamique', 'Étude de l’action et du mécanisme du médicament sur l’organisme.', 'دراسة تأثير الدواء وميكانيزم عمله على الجسم.'],
+      ['Absorption', 'Passage du médicament du site d’administration vers le sang.', 'انتقال الدواء من موضع الإعطاء إلى مجرى الدم.'],
+      ['Distribution', 'Répartition du médicament dans les tissus et organes via le sang.', 'توزع الدواء عبر الدم إلى مختلف أنسجة وأعضاء الجسم.'],
+      ['Métabolisme', 'Transformation chimique du médicament, surtout au niveau du foie.', 'تحول الدواء كيميائياً غالباً في الكبد تمهيداً لإطراحه.'],
+      ['Élimination', 'Excrétion du médicament par les reins, la bile ou les poumons.', 'طرح الدواء ومستقلباته عبر الكليتين أو الصفراء أو الرئتين.'],
+      ['Voie intraveineuse (IV)', 'Injection directe dans la veine : action immédiate et biodisponibilité 100 %.', 'حقن مباشر في الوريد يعطي توافراً حيوياً 100% ومفعولاً فورياً.'],
+      ['Voie intramusculaire (IM)', 'Injection dans le muscle pour une absorption plus rapide que la voie orale.', 'حقن في العضل لامتصاص أسرع من الفم وتجنب الكبد.'],
+      ['Voie sous-cutanée (SC)', 'Injection sous la peau pour une absorption lente et régulière.', 'حقن تحت الجلد لامتصاص بطيء ومنتظم مثل الأنسولين.'],
+      ['Voie sublinguale', 'Placement sous la langue pour une absorption rapide évitant le foie.', 'وضع الدواء تحت اللسان لامتصاص سريع وتفادي المرور الكبدي.'],
+      ['Comprimé LP', 'Comprimé à libération prolongée : ne jamais écraser ni croquer.', 'قرص مديد التحرر لا يُسحق ولا يُمضغ أبداً.'],
+      ['Comprimé gastro-résistant', 'Enrobage qui protège le principe actif de l’acidité gastrique.', 'قرص مغلف لحماية المادة الفعالة من حموضة المعدة.'],
+      ['Médicament générique', 'Même principe actif (DCI), même dosage et même forme que le princeps.', 'دواء يملك نفس المادة الفعالة والجرعة والشكل الصيدلاني للأصلي.'],
+      ['Fraction libre', 'Partie non liée aux protéines plasmatiques, seule active.', 'الجزء غير المرتبط ببروتينات البلازما وهو الجزء الفعال دوائياً.'],
+      ['Posologie', 'Dose adaptée et rythme d’administration selon l’âge et le poids.', 'الجرعة المناسبة وعدد مرات الإعطاء حسب العمر والوزن.'],
+      ['Contre-indication absolue', 'Situation où le médicament est strictement interdit.', 'حالة يُمنع فيها إعطاء الدواء مهما كانت الفائدة.'],
+      ['Effet indésirable dose-dépendant', 'Effet secondaire prévisible lié à une dose excessive.', 'أثر جانبي متوقع يرتبط بزيادة الجرعة.'],
+      ['Ordonnance pédiatrique', 'Ordonnance (< 15 ans) exigeant obligatoirement l’âge et le poids.', 'وصفة الطفل دون 15 سنة التي تشترط ذكر العمر والوزن.']
+    ]
+  },
+  hygiene: {
+    terms: [
+      ['Lavage simple', 'Lavage des mains au savon doux pendant 30 secondes.', 'غسل بسيط لليدين بالصابون العادي لمدة 30 ثانية.'],
+      ['Lavage antiseptique', 'Lavage des mains au savon antiseptique pendant 1 minute.', 'غسل مطهر لليدين بالصابون المطهر لمدة دقيقة واحدة.'],
+      ['Lavage chirurgical', 'Lavage des mains en 3 temps pendant 6 minutes.', 'غسل جراحي لليدين على 3 مراحل لمدة 6 دقائق.'],
+      ['Friction SHA', 'Friction hydro-alcoolique sur des mains propres et sèches.', 'فرك اليدين بالمحلول الكحولي على يدين نظيفتين وجافتين.'],
+      ['Antisepsie', 'Élimination des germes sur les tissus vivants (peau, plaie).', 'القضاء على الميكروبات فوق الأنسجة الحية كالجلد والجروح.'],
+      ['Désinfection', 'Élimination des germes sur les surfaces et objets inertes.', 'القضاء على الميكروبات فوق الأسطح والأدوات الجامدة.'],
+      ['Asepsie', 'Ensemble de mesures prévenant toute contamination microbienne.', 'مجموعة إجراءات وقائية لمنع دخول الجراثيم لمجال معقم.'],
+      ['Autoclave', 'Stérilisation à la vapeur sous pression (134°C/10 min ou 121°C/20 min).', 'جهاز تعقيم بالبخار تحت الضغط (134°م / 10د أو 121°م / 20د).'],
+      ['Poupinel', 'Stérilisation à la chaleur sèche (180°C pendant 30 min).', 'فرن تعقيم بالحرارة الجافة (180°م / 30 دقيقة).'],
+      ['Infection nosocomiale', 'Infection acquise à l’hôpital apparaissant ≥ 48h après admission.', 'عدوى تُكتسب داخل المستشفى وتظهر بعد 48 ساعة على الأقل.'],
+      ['DASRI', 'Déchets d’activités de soins à risques infectieux.', 'نفايات النشاطات العلاجية ذات خطر العدوى.'],
+      ['Détergence', 'Nettoyage éliminant saletés et matières organiques avant désinfection.', 'إزالة الأوساخ والمواد العضوية قبل التطهير أو التعقيم.'],
+      ['Biofilm', 'Couche microbienne adhérente aux surfaces augmentant la résistance.', 'طبقة ميكروبية تلتصق بالأسطح وتزيد مقاومة الجراثيم.'],
+      ['Chaîne de transmission', 'Réservoir, mode de transmission et hôte réceptif.', 'حلقات انتقال العدوى: مصدر، طريق، ومضيف قابل للإصابة.'],
+      ['Isolement septique', 'Mesures empêchant la diffusion des germes d’un patient infecté.', 'إجراءات عزل لمنع انتشار الجراثيم من مريض مصاب.'],
+      ['Isolement protecteur', 'Protection d’un patient immunodéprimé contre les germes externes.', 'حماية مريض ضعيف المناعة من جراثيم المحيط.'],
+      ['Tenue blanche', 'Tenue professionnelle de base du personnel médical et paramédical.', 'الزي المهني الأساسي للطاقم الطبي والشبه طبي.'],
+      ['Conteneur OPCT', 'Boîte rigide pour objets piquants, coupants et tranchants.', 'علبة صلبة مخصصة للأدوات الحادة والوخزية.'],
+      ['Loi 01-19', 'Loi algérienne sur la gestion et l’élimination des déchets.', 'القانون الجزائري لتسيير ومراقبة وإزالة النفايات الاستشفائية.'],
+      ['Bionettoyage', 'Opération combinant nettoyage et désinfection des locaux.', 'عملية تنظيف وتطهير متكاملة للغرف والأسطح الاستشفائية.']
+    ]
+  },
+  soins: {
+    terms: [
+      ['TA Systolique (Maxima)', 'Pression lors de la contraction cardiaque (< 140 mmHg).', 'الضغط الانقباضي الطبيعي أقل من 140 ملم زئبق.'],
+      ['TA Diastolique (Minima)', 'Pression lors du relâchement cardiaque (< 90 mmHg).', 'الضغط الانبساطي الطبيعي أقل من 90 ملم زئبق.'],
+      ['HTA', 'Hypertension artérielle (> 140/90 mmHg chez l’adulte).', 'ارتفاع ضغط الدم فوق 140/90 ملم زئبق عند البالغ.'],
+      ['Hypotension', 'Baisse de la pression systolique sous 90 mmHg.', 'انخفاض الضغط الانقباضي تحت 90 ملم زئبق.'],
+      ['Couleur de la TA', 'Transcrite en noir sur la feuille de température.', 'يُدوَّن ضغط الدم باللون الأسود على ورقة الحرارة.'],
+      ['Repos avant TA', '15 minutes de repos avant la mesure de la tension.', 'إراحة المريض 15 دقيقة قبل قياس ضغط الدم.'],
+      ['Brassard tensiomètre', 'Placé à 2 à 3 cm au-dessus du pli du coude.', 'يُوضع على بعد 2 إلى 3 سم فوق ثنية المرفق.'],
+      ['Température normale', 'Comprise entre 36,5°C et 37,5°C.', 'تتراوح بين 36.5°م و 37.5°م.'],
+      ['Hypothermie', 'Température inférieure à 35°C (urgence médicale).', 'انخفاض درجة الحرارة تحت 35°م وتعد حالة طارئة.'],
+      ['Hyperthermie', 'Température supérieure à 38°C.', 'ارتفاع درجة الحرارة فوق 38°م.'],
+      ['Thermogenèse', 'Production de chaleur par le foie et les muscles.', 'إنتاج الحرارة في الجسم أساساً عبر الكبد والعضلات.'],
+      ['Thermolyse', 'Perte de chaleur par la peau et les poumons.', 'فقدان الحرارة أساساً عبر الجلد والرئتين.'],
+      ['Dimension éducative', 'Éduquer et guider le patient dans ses soins.', 'تثقيف المريض وتوجيهه للعناية بنفسه.'],
+      ['Dimension préventive', 'Prévenir les maladies et les complications.', 'الوقاية من المضاعفات والأمراض قبل حدوثها.'],
+      ['Dimension curative', 'Soigner la maladie pour rétablir la santé.', 'تقديم العناية لعلاج المرض واستعادة الصحة.'],
+      ['Dimension palliative', 'Soulager la douleur et assurer le confort.', 'تخفيف الألم ودعم الراحة في الحالات المزمنة أو المتقدمة.'],
+      ['Dimension de maintenance', 'Maintenir les capacités vitales et l’autonomie.', 'المحافظة على القدرات الحيوية والاستقلالية.'],
+      ['Dossier médical', 'Document officiel protégé légalement pour le suivi.', 'الوثيقة الرسمية المحمية قانونياً لمتابعة علاج المريض.'],
+      ['Pouls (FC)', 'Fréquence cardiaque normale : 60 à 100 battements/min.', 'معدل نبضات القلب الطبيعي للبالغ بين 60 و 100 نبضة/دقيقة.'],
+      ['Fréquence respiratoire', 'Respiration normale chez l’adulte : 12 à 20 cycles/min.', 'معدل التنفس الطبيعي للبالغ بين 12 و 20 حركة/دقيقة.']
+    ]
+  },
+  methodo: {
+    terms: [
+      ['Méthode Cornell', 'Page divisée en 3 zones : notes (droite), mots-clés (gauche), résumé (bas).', 'تقسيم الصفحة إلى 3 مناطق: ملاحظات، كلمات مفتاحية، وملخص.'],
+      ['Résumé fidèle', 'Réduction au 1/3 ou 1/4 sans déformer les idées ni avis personnel.', 'تقليص النص للثلث أو الربع دون تحريف أو رأي شخصي.'],
+      ['Registre soutenu', 'Niveau de langue officiel utilisé dans les rapports et lettres.', 'مستوى اللغة الرسمي المستخدم في التقارير والمراسلات.'],
+      ['Objectivité', 'Rapporter des faits observables sans jugement personnel.', 'وصف الوقائع القابلة للملاحظة دون أحكام شخصية.'],
+      ['Correction dossier', 'Barrer d’un trait, écrire « annulé », dater et signer sans correcteur.', 'شطب بخط واحد، كتابة annulé، التأريخ والتوقيع دون مبيض.'],
+      ['CV antéchronologique', 'Diplômes et expériences classés du plus récent au plus ancien.', 'ترتيب الشهادات والخبرات من الأحدث إلى الأقدم.'],
+      ['Lettre Vous/Moi/Nous', 'Structure de motivation : établissement / profil / collaboration.', 'هيكلة رسالة التحفيز: المؤسسة / المؤهلات / التعاون.'],
+      ['Règle d’or écrite', '« Ce qui n’est pas écrit n’a pas été fait ».', 'ما لم يُكتب لم يُنجز ولا يمكن إثباته قانونياً.'],
+      ['Note de service', 'Document interne servant à transmettre des instructions.', 'وثيقة إدارية داخلية لنقل التعليمات والتنظيمات.'],
+      ['Compte rendu', 'Récit descriptif et neutre d’une réunion ou d’un fait.', 'تقرير وصفي محايد يوثق وقائع اجتماع أو حادثة.'],
+      ['Rapport', 'Document analytique exposant une situation avec propositions.', 'وثيقة تحليلية تعرض وضعية معينة وتقترح حلولاً.'],
+      ['Prise de notes linéaire', 'Écriture séquentielle suivant l’ordre chronologique du cours.', 'تدوين الأفكار بالتسلسل الزمني لعرض الدرس.'],
+      ['Carte mentale', 'Représentation visuelle reliant l’idée centrale aux branches.', 'تمثيل بصري متفرع يربط الفكرة المركزية بالفرعية.'],
+      ['Bibliographie', 'Liste organisée des références utilisées selon une norme.', 'قائمة المراجع المعتمدة مرتبة وفق منهجية علمية.'],
+      ['Plagiat', 'Copier l’œuvre d’autrui sans citer la source.', 'نسخ عمل الآخرين دون إشارة للمصدر وهو مخالفة أكاديمية.'],
+      ['Synthèse de documents', 'Fusionner les idées de plusieurs textes en un seul texte cohérent.', 'دمج أفكار عدة نصوص في نص واحد منظم ومتماسك.'],
+      ['Transmissions ciblées', 'Notes infirmières structurées, brèves et précises.', 'تدوين الملاحظات التمريضية بطريقة مختصرة ودقيقة.'],
+      ['Clarté', 'Utiliser des phrases courtes, simples et compréhensibles.', 'استعمال جمل قصيرة ومباشرة واضحة المعنى.'],
+      ['Concision', 'Exprimer l’idée avec le minimum de mots nécessaires.', 'التعبير عن المعنى بأقل عدد ممكن من الكلمات.'],
+      ['Cohérence', 'Enchaînement logique entre les paragraphes et les idées.', 'الترابط المنطقي بين فقرات وأفكار النص.']
+    ]
+  },
+  anat: {
+    terms: [
+      ['4 cavités cardiaques', '2 oreillettes (droite/gauche) et 2 ventricules (droit/gauche).', 'أذينان (أيمن وأيسر) وبطينان (أيمن وأيسر).'],
+      ['Artères', 'Vaisseaux à paroi épaisse portant le sang du cœur vers les organes.', 'أوعية تنقل الدم من القلب نحو الأعضاء بجدار سميك ومرن.'],
+      ['Veines', 'Vaisseaux munis de valvules ramenant le sang vers le cœur.', 'أوعية تعيد الدم من الأعضاء نحو القلب وتحتوي على صمامات.'],
+      ['Capillaires', 'Fins vaisseaux assurant les échanges gazeux et nutritifs.', 'أوعية دقيقة جداً يتم فيها التبادل الغازي والغذائي.'],
+      ['Petite circulation', 'Ventricule droit → poumons → oreillette gauche.', 'الدورة الرئوية: البطين الأيمن ← الرئتان ← الأذين الأيسر.'],
+      ['Grande circulation', 'Ventricule gauche → aorte → organes → oreillette droite.', 'الدورة الجهازية: البطين الأيسر ← الأبهر ← الأعضاء ← الأذين الأيمن.'],
+      ['Artère pulmonaire', 'Seule artère transportant du sang pauvre en O2 vers les poumons.', 'الشريان الوحيد الذي ينقل دماً فقيراً بالأكسجين نحو الرئتين.'],
+      ['Veines pulmonaires', 'Seules veines transportant du sang oxygéné vers l’oreillette gauche.', 'الأوردة الوحيدة التي تنقل دماً مؤكسجاً نحو الأذين الأيسر.'],
+      ['Valvules veineuses', 'Empêchent le reflux sanguin et assurent le retour veineux.', 'تمنع رجوع الدم للأسفل وتضمن عودته للقلب.'],
+      ['Aorte', 'Plus grande artère du corps partant du ventricule gauche.', 'أكبر شريان في الجسم ينطلق من البطين الأيسر.'],
+      ['Veine cave', 'Grandes veines collectant le sang veineux vers l’oreillette droite.', 'أكبر وريدين يجمعان الدم الوريدي نحو الأذين الأيمن.'],
+      ['Synarthrose', 'Articulation immobile (ex : sutures du crâne).', 'مفصل غير متحرك تماماً مثل دروز عظام الجمجمة.'],
+      ['Amphiarthrose', 'Articulation semi-mobile (ex : entre les vertèbres).', 'مفصل نصف متحرك مثل المفاصل بين الفقرات.'],
+      ['Diarthrose', 'Articulation synoviale très mobile (ex : genou, épaule).', 'مفصل زلالي واسع الحركة مثل الركبة والكتف.'],
+      ['Cartilage hyalin', 'Recouvre les surfaces articulaires et réduit les frottements.', 'نسيج غضروفي أملس يغطي سطوح المفاصل ويمنع الاحتكاك.'],
+      ['Liquide synovial', 'Lubrifie l’articulation et nourrit le cartilage.', 'سائل يزيّت المفصل الزلالي ويغذي الغضروف المفصلي.'],
+      ['Capsule articulaire', 'Enveloppe entourant et stabilisant l’articulation synoviale.', 'غلاف يحيط بالمفصل الزلالي ويحافظ على ثباته.'],
+      ['Ligaments', 'Bandes fibreuses maintenant les os ensemble.', 'أربطة ليفية قوية تثبت العظام معاً داخل المفصل.'],
+      ['Hématose', 'Oxygénation du sang et échanges gazeux dans les poumons.', 'عملية تبادل الغازات وأكسجة الدم على مستوى الرئتين.'],
+      ['Myocarde', 'Muscle cardiaque responsable de la pompe sanguine.', 'الطبقة العضلية المسؤولة عن ضخ الدم في القلب.']
+    ]
+  }
+};
+
+function expandAllToSixty() {
+  SUBJECTS.forEach(s => {
+    const bank = (EXTRA_BANKS[s.id] && EXTRA_BANKS[s.id].terms) || [];
+    if (!bank.length) return;
+    const isFr = s.lang === 'fr';
+
+    // Track existing flashcard titles (normalized) to avoid duplicate cards!
+    const existingCardKeys = new Set(s.cards.map(c => c.f.trim().toLowerCase()));
+
+    // 1) Expand QCM up to 60 using FR def for FR subjects, AR def for AR subjects
+    let qi = 0;
+    while (s.qcm.length < 60) {
+      const row = bank[qi % bank.length];
+      const term = row[0];
+      const defMain = row[1];
+      const defAr = isFr ? row[2] : row[1];
+      const d1 = bank[(qi + 1) % bank.length][1];
+      const d2 = bank[(qi + 2) % bank.length][1];
+      const d3 = bank[(qi + 3) % bank.length][1];
+      const qText = isFr
+        ? `(${s.qcm.length + 1}) Quel énoncé correspond exactement à « ${term} » ?`
+        : `(${s.qcm.length + 1}) أي من العبارات التالية تعرّف «${term}» بدقة؟`;
+      const qTr = isFr ? `ما التعريف الصحيح لمفهوم «${term}»؟` : undefined;
+      s.qcm.push({
+        q: qText,
+        qTr: qTr,
+        opts: [defMain, d1, d2, d3],
+        optsTr: isFr ? [defAr, bank[(qi + 1) % bank.length][2], bank[(qi + 2) % bank.length][2], bank[(qi + 3) % bank.length][2]] : undefined,
+        a: 0,
+        exp: isFr ? `${term}: ${defMain} (${defAr})` : `${term}: ${defMain}`
+      });
+      qi++;
+    }
+
+    // 2) Expand Cases up to 60
+    let ci = 0;
+    while (s.cases.length < 60) {
+      const row = bank[ci % bank.length];
+      const term = row[0], defMain = row[1], defAr = isFr ? row[2] : row[1];
+      const num = s.cases.length + 1;
+      s.cases.push({
+        title: isFr ? `Cas pratique ${num} : ${term}` : `المسألة ${num}: تطبيق ${term}`,
+        text: isFr
+          ? `Dans une situation réelle de service liée à « ${term} », comment appliquer cette notion avec rigueur et sécurité ?`
+          : `في وضعية مهنية أو دراسية مرتبطة بـ «${term}»، كيف يتم تطبيق هذا المفهوم بشكل صحيح وسليم؟`,
+        textAr: isFr ? `في وضعية مهنية داخل المصلحة مرتبطة بـ «${term}»، كيف نطبّق هذا المفهوم بدقة وأمان؟` : undefined,
+        sol: isFr ? `${term} — ${defMain}
+الترجمة: ${defAr}` : `${term} — ${defMain}.`
+      });
+      ci++;
+    }
+
+    // 3) Expand Essays up to 60
+    let ei = 0;
+    while (s.essays.length < 60) {
+      const row1 = bank[ei % bank.length];
+      const row2 = bank[(ei + 5) % bank.length];
+      const num = s.essays.length + 1;
+      s.essays.push({
+        q: isFr
+          ? `(${num}) Expliquez « ${row1[0]} » et comparez-le brièvement avec « ${row2[0]} ».`
+          : `(${num}) اشرح مفهوم «${row1[0]}» وقارن بينه وبين «${row2[0]}».`,
+        qAr: isFr ? `شرح ومقارنة بين «${row1[0]}» و «${row2[0]}».` : undefined,
+        sol: isFr
+          ? `${row1[0]}: ${row1[1]} • ${row2[0]}: ${row2[1]} (${row1[2]} • ${row2[2]})`
+          : `${row1[0]}: ${row1[1]} • ${row2[0]}: ${row2[1]}`
+      });
+      ei++;
+    }
+
+    // 4) Add ONLY UNIQUE Flashcards from EXTRA_BANKS (zero duplicates, FR + AR guaranteed!)
+    bank.forEach((row) => {
+      const term = row[0];
+      const key = term.trim().toLowerCase();
+      if (existingCardKeys.has(key)) return;
+      existingCardKeys.add(key);
+      if (isFr) {
+        s.cards.push({ f: term, fs: '', b: row[1], bs: row[2] });
+      } else {
+        s.cards.push({ f: term, fs: '', b: row[1] });
+      }
+    });
+  });
+}
+expandAllToSixty();
+
+// Init
+updateXpUi();
+applyUiTexts();
+renderHome();
+</script>
+
+<!-- CUTE CERTIFICATE MODAL -->
+<div class="cert-overlay hidden" id="cert-modal">
+  <div class="cert-card">
+    <div class="cert-badge">🏆💜</div>
+    <div class="cert-title">شهادة تفوّق ومراجعة ناجحة</div>
+    <div class="cert-sub">تُمنح بكل فخر واعتزاز عبر منصة الشبه طبي الشاملة</div>
+    <div>للطالب(ة) المجتهد(ة):</div>
+    <div class="cert-name" id="cert-student-name">طالب(ة) متميز(ة)</div>
+    <div style="font-size:.98rem;margin:6px 0;">لإتمامه(ا) اختبار مادة: <strong id="cert-subject-name"></strong></div>
+    <div class="cert-score" id="cert-score-badge">20 / 20</div>
+    <div id="cert-grade-text" style="font-weight:700;color:#5b21b6;margin-top:6px;"></div>
+    <div class="cert-meta">
+      <span>📅 التاريخ: <strong id="cert-date"></strong></span>
+      <span>✨ إعداد: <strong>بضليس عائشة</strong></span>
+    </div>
+    <div class="cert-actions" style="display:flex;gap:10px;justify-content:center;margin-top:22px;">
+      <button class="btn" onclick="window.print()">🖨️ طباعة / حفظ كـ PDF</button>
+      <button class="btn secondary" onclick="closeCert()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- PRINTABLE EXAM PAPER MODAL -->
+<div class="exam-overlay hidden" id="exam-modal">
+  <div class="exam-paper" id="exam-paper-content"></div>
+</div>
+
+</body>
+</html>
